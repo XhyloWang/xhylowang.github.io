@@ -1,5 +1,5 @@
 ---
-// Camera-aperture page transition for the main menu links.
+// Camera-aperture page transition (nine-blade iris) for the main menu links.
 // Clicking Photography, Videography or Contact closes an iris over the page,
 // then the next page opens from a closed iris. Skipped for visitors who
 // prefer reduced motion.
@@ -19,10 +19,12 @@
 
 <script is:inline>
   (() => {
-    const BLADES = 7;
+    const BLADES = 9;
     const OPEN_RADIUS = 152;
-    const TWIST = 0.55;
-    const LENGTH = 600;
+    const TWIST = 0.6;
+    const REACH = 240;
+    const CURL = 1.05;
+    const SAMPLES = 40;
     const overlay = document.currentScript.previousElementSibling;
     const group = overlay.querySelector(".aperture-blades");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -30,34 +32,47 @@
     const blades = [];
 
     for (let i = 0; i < BLADES; i += 1) {
-      const blade = document.createElementNS(ns, "polygon");
+      const blade = document.createElementNS(ns, "path");
       blade.setAttribute("class", "aperture-blade");
       group.appendChild(blade);
       blades.push(blade);
     }
 
-    // Each blade is bounded by one edge of the opening (a regular polygon
-    // with inradius `radius`) and extends outward, so together they cover
-    // everything outside the opening, like a lens iris.
+    const fmt = (x, y) => `${x.toFixed(2)},${y.toFixed(2)}`;
+
+    // Nine identical blades. Each blade's edge is the same spiral, rotated
+    // by 40 degrees, starting at a corner of the opening and curling inward,
+    // so every blade has the same shape and the same curl. A blade fills the
+    // space between its own spiral and the next one, plus a gently curved
+    // inner edge along the opening.
+    const spiral = (cornerRadius, angle) => {
+      const pts = [];
+      for (let k = 0; k <= SAMPLES; k += 1) {
+        const s = k / SAMPLES;
+        const r = cornerRadius + REACH * s;
+        const a = angle + CURL * Math.pow(s, 0.8);
+        pts.push([r * Math.cos(a), r * Math.sin(a)]);
+      }
+      return pts;
+    };
+
     const draw = (radius, twist) => {
       const step = (Math.PI * 2) / BLADES;
-      const corner = radius / Math.cos(Math.PI / BLADES);
+      const corner = Math.max(radius, 0) / Math.cos(Math.PI / BLADES);
+      const arcRadius = (corner * 1.9).toFixed(2);
       blades.forEach((blade, i) => {
-        const a = twist + i * step;
-        const nx = Math.cos(a);
-        const ny = Math.sin(a);
-        const tx = -ny;
-        const ty = nx;
-        const va = a - Math.PI / BLADES;
-        const vx = corner * Math.cos(va);
-        const vy = corner * Math.sin(va);
-        const pts = [
-          [vx, vy],
-          [vx + tx * LENGTH, vy + ty * LENGTH],
-          [vx + tx * LENGTH + nx * LENGTH, vy + ty * LENGTH + ny * LENGTH],
-          [vx + nx * LENGTH, vy + ny * LENGTH]
-        ];
-        blade.setAttribute("points", pts.map((p) => `${p[0].toFixed(2)},${p[1].toFixed(2)}`).join(" "));
+        const a0 = twist + i * step;
+        const a1 = a0 + step;
+        const own = spiral(corner, a0);
+        const next = spiral(corner, a1).reverse();
+        const d = [
+          `M${fmt(own[0][0], own[0][1])}`,
+          ...own.slice(1).map((p) => `L${fmt(p[0], p[1])}`),
+          ...next.map((p) => `L${fmt(p[0], p[1])}`),
+          corner > 0.01 ? `A${arcRadius},${arcRadius} 0 0 0 ${fmt(own[0][0], own[0][1])}` : "",
+          "Z"
+        ].join(" ");
+        blade.setAttribute("d", d);
       });
     };
 
