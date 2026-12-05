@@ -324,7 +324,7 @@ p {
   margin-bottom: 0;
   font-size: clamp(5.6rem, 11.8vw, 10.8rem);
   letter-spacing: -0.075em;
-  line-height: 0.82;
+  line-height: 0.96;
 }
 
 @media (min-width: 811px) {
@@ -2467,8 +2467,12 @@ p {
 
   .home-name-block h1 {
     max-width: 100%;
-    font-size: 16vw;
-    white-space: nowrap;
+    font-size: 18vw;
+    line-height: 0.95;
+  }
+
+  .home-name-line {
+    display: block;
   }
 
   .content-tabs {
