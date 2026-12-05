@@ -458,6 +458,9 @@ p {
 }
 
 .button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -468,13 +471,48 @@ p {
   font-weight: 720;
   letter-spacing: -0.015em;
   transition:
-    transform 180ms ease,
-    border-color 180ms ease,
-    background 180ms ease;
+    transform 260ms cubic-bezier(0.2, 0.7, 0.3, 1),
+    box-shadow 260ms cubic-bezier(0.2, 0.7, 0.3, 1),
+    border-color 200ms ease,
+    background 200ms ease,
+    color 200ms ease;
+}
+
+/* Soft light sweep that glides across the button on hover. */
+.button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(255, 250, 241, 0.22) 50%,
+    transparent 70%
+  );
+  transform: translateX(-110%);
+  pointer-events: none;
 }
 
 .button:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(23, 22, 21, 0.16);
+}
+
+.button:hover::after {
+  transform: translateX(110%);
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.button:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: 0 3px 8px rgba(23, 22, 21, 0.14);
+  transition-duration: 90ms;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .button-dark {
@@ -483,9 +521,28 @@ p {
   color: var(--paper-bright);
 }
 
+.button-dark:hover {
+  background: #000;
+  border-color: #000;
+}
+
 .button-quiet {
   border: 1px solid var(--hairline);
   background: rgba(255, 250, 241, 0.5);
+}
+
+.button-quiet::after {
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(138, 115, 84, 0.14) 50%,
+    transparent 70%
+  );
+}
+
+.button-quiet:hover {
+  border-color: var(--accent);
+  background: rgba(255, 250, 241, 0.9);
 }
 
 .button-accent {
@@ -497,6 +554,22 @@ p {
 .button-accent:hover {
   background: #150f0e;
   border-color: #150f0e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .button::after {
+    transition: none;
+  }
+
+  .button:hover,
+  .button:active {
+    transform: none;
+  }
+
+  .button::after {
+    display: none;
+  }
 }
 
 .floating-contact-button {
@@ -545,7 +618,7 @@ p {
 .floating-contact-button:hover,
 .floating-contact-button:focus-visible {
   animation-play-state: paused;
-  transform: translateY(-2px);
+  transform: translateY(-3px) scale(1.03);
   background: #1fbd5c;
   box-shadow: 0 18px 38px rgba(18, 71, 36, 0.4);
 }
@@ -571,9 +644,20 @@ p {
   }
 }
 
+.floating-contact-button:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 90ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .floating-contact-button {
     animation: none;
+  }
+
+  .floating-contact-button:hover,
+  .floating-contact-button:focus-visible,
+  .floating-contact-button:active {
+    transform: none;
   }
 }
 
