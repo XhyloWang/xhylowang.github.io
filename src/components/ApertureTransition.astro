@@ -1,0 +1,164 @@
+---
+// Camera-aperture page transition for the main menu links.
+// Clicking Photography, Videography or Contact closes an iris over the page,
+// then the next page opens from a closed iris. Skipped for visitors who
+// prefer reduced motion.
+---
+
+<div class="aperture" aria-hidden="true">
+  <svg viewBox="-100 -100 200 200" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <radialGradient id="aperture-blade-shade" cx="0" cy="0" r="160" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#2b2c28" />
+        <stop offset="1" stop-color="#121311" />
+      </radialGradient>
+    </defs>
+    <g class="aperture-blades"></g>
+  </svg>
+</div>
+
+<script is:inline>
+  (() => {
+    const BLADES = 7;
+    const OPEN_RADIUS = 152;
+    const TWIST = 0.55;
+    const LENGTH = 600;
+    const overlay = document.currentScript.previousElementSibling;
+    const group = overlay.querySelector(".aperture-blades");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const ns = "http://www.w3.org/2000/svg";
+    const blades = [];
+
+    for (let i = 0; i < BLADES; i += 1) {
+      const blade = document.createElementNS(ns, "polygon");
+      blade.setAttribute("class", "aperture-blade");
+      group.appendChild(blade);
+      blades.push(blade);
+    }
+
+    // Each blade is bounded by one edge of the opening (a regular polygon
+    // with inradius `radius`) and extends outward, so together they cover
+    // everything outside the opening, like a lens iris.
+    const draw = (radius, twist) => {
+      const step = (Math.PI * 2) / BLADES;
+      const corner = radius / Math.cos(Math.PI / BLADES);
+      blades.forEach((blade, i) => {
+        const a = twist + i * step;
+        const nx = Math.cos(a);
+        const ny = Math.sin(a);
+        const tx = -ny;
+        const ty = nx;
+        const va = a - Math.PI / BLADES;
+        const vx = corner * Math.cos(va);
+        const vy = corner * Math.sin(va);
+        const pts = [
+          [vx, vy],
+          [vx + tx * LENGTH, vy + ty * LENGTH],
+          [vx + tx * LENGTH + nx * LENGTH, vy + ty * LENGTH + ny * LENGTH],
+          [vx + nx * LENGTH, vy + ny * LENGTH]
+        ];
+        blade.setAttribute("points", pts.map((p) => `${p[0].toFixed(2)},${p[1].toFixed(2)}`).join(" "));
+      });
+    };
+
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+    const animate = (from, to, duration, done) => {
+      const start = performance.now();
+      const frame = (now) => {
+        const t = Math.min((now - start) / duration, 1);
+        const k = ease(t);
+        const radius = from + (to - from) * k;
+        draw(radius, TWIST * (1 - radius / OPEN_RADIUS));
+        if (t < 1) requestAnimationFrame(frame);
+        else if (done) done();
+      };
+      requestAnimationFrame(frame);
+    };
+
+    const storage = {
+      get() {
+        try {
+          return sessionStorage.getItem("aperture") === "1";
+        } catch {
+          return false;
+        }
+      },
+      set(value) {
+        try {
+          if (value) sessionStorage.setItem("aperture", "1");
+          else sessionStorage.removeItem("aperture");
+        } catch {}
+      }
+    };
+
+    const hide = () => {
+      overlay.classList.remove("is-active");
+    };
+
+    // Arriving from a menu click: start fully closed, then open.
+    if (storage.get() && !reduceMotion.matches) {
+      storage.set(false);
+      draw(0, TWIST);
+      overlay.classList.add("is-active");
+      requestAnimationFrame(() => {
+        setTimeout(() => animate(0, OPEN_RADIUS, 620, hide), 90);
+      });
+    } else {
+      storage.set(false);
+    }
+
+    // Returning with the browser's Back button can restore a closed iris.
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) hide();
+    });
+
+    document.addEventListener("click", (event) => {
+      const link = event.target instanceof Element ? event.target.closest("#primary-navigation a") : null;
+      if (!link || reduceMotion.matches) return;
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (link.target && link.target !== "_self") return;
+      const url = new URL(link.href, window.location.href);
+      if (url.origin !== window.location.origin) return;
+      if (url.pathname === window.location.pathname && url.search === window.location.search) return;
+
+      event.preventDefault();
+      draw(OPEN_RADIUS, 0);
+      overlay.classList.add("is-active");
+      animate(OPEN_RADIUS, 0, 520, () => {
+        storage.set(true);
+        setTimeout(() => {
+          window.location.href = url.href;
+        }, 70);
+      });
+    });
+  })();
+</script>
+
+<style is:global>
+  .aperture {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: none;
+    pointer-events: none;
+  }
+
+  .aperture.is-active {
+    display: block;
+    pointer-events: auto;
+  }
+
+  .aperture svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .aperture-blade {
+    fill: url(#aperture-blade-shade);
+    stroke: rgba(255, 250, 241, 0.16);
+    stroke-width: 0.45;
+    stroke-linejoin: round;
+  }
+</style>
