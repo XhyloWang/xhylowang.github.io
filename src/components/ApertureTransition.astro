@@ -1,0 +1,220 @@
+---
+// Camera-aperture page transition (nine-blade iris) for the main menu links.
+// Clicking Photography, Videography or Contact closes an iris over the page,
+// then the next page opens from a closed iris. Skipped for visitors who
+// prefer reduced motion.
+//
+// Like a real lens, each blade is a fixed shape that swings on its own pivot
+// pin. The browser only rotates nine pre-drawn layers, which the graphics
+// chip handles, so the motion stays smooth on phones.
+
+const BLADES = 9;
+const STEP = (Math.PI * 2) / BLADES;
+const REACH = 230; // blade length, in the 200-unit-wide drawing
+const CURL = 1.05; // how far each blade edge curls around the centre
+const OVERLAP = 0.2; // extra width so neighbouring blades always overlap
+const PIVOT_RADIUS = 260;
+const SAMPLES = 48;
+
+const spiral = (start: number) =>
+  Array.from({ length: SAMPLES + 1 }, (_, k) => {
+    const s = k / SAMPLES;
+    const r = REACH * s;
+    const a = start + CURL * Math.pow(s, 0.8);
+    return [r * Math.cos(a), r * Math.sin(a)];
+  });
+
+const outline = [...spiral(-OVERLAP), ...spiral(STEP + OVERLAP).reverse()];
+const bladePath = `M${outline.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(" L")} Z`;
+
+// Pivot pin for blade 0, as a transform-origin inside its 200x200 box.
+const pivotX = PIVOT_RADIUS * Math.cos(STEP);
+const pivotY = PIVOT_RADIUS * Math.sin(STEP);
+const origin = `${(((pivotX + 100) / 200) * 100).toFixed(3)}% ${(((pivotY + 100) / 200) * 100).toFixed(3)}%`;
+const blades = Array.from({ length: BLADES }, (_, i) => (i * 360) / BLADES);
+
+// Real iris blades overlap in a circle: each one sits on top of the one
+// before it, all the way round. A flat stack can't do that, because the last
+// blade always ends up on top of the first. So the iris is drawn twice: the
+// lower copy is stacked 1..9, and the upper copy, stacked from blade 5 onward,
+// is shown only in the slice where the lower copy's first and last blades meet.
+const upperOrder = [...blades.slice(4), ...blades.slice(0, 4)];
+const seamSlice = "polygon(50% 50%, 191.0% -1.3%, 185.9% 113.4%, 113.4% 185.9%, -1.3% 191.0%)";
+const stages = [
+  { order: blades, clip: undefined },
+  { order: upperOrder, clip: seamSlice }
+];
+---
+
+<div class="aperture" aria-hidden="true" style={`--aperture-origin: ${origin}`}>
+  <svg class="aperture-defs" width="0" height="0" focusable="false">
+    <defs>
+      <radialGradient id="aperture-blade-shade" cx="0" cy="0" r="230" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#2b2c28" />
+        <stop offset="1" stop-color="#121311" />
+      </radialGradient>
+      <path id="aperture-blade-shape" d={bladePath} />
+    </defs>
+  </svg>
+  {
+    stages.map((stage) => (
+      <div class="aperture-stage" style={stage.clip ? `clip-path: ${stage.clip}` : undefined}>
+        {stage.order.map((angle) => (
+          <div class="aperture-arm" style={`transform: rotate(${angle}deg)`}>
+            <svg class="aperture-blade" viewBox="-100 -100 200 200" focusable="false">
+              <use href="#aperture-blade-shape" />
+            </svg>
+          </div>
+        ))}
+      </div>
+    ))
+  }
+</div>
+
+<script is:inline>
+  (() => {
+    const OPEN_ANGLE = -46; // just far enough for every blade to clear the screen
+    const CLOSE_MS = 520;
+    const OPEN_MS = 640;
+    const EASING = "cubic-bezier(0.65, 0, 0.35, 1)";
+    const overlay = document.currentScript.previousElementSibling;
+    const blades = [...overlay.querySelectorAll(".aperture-blade")];
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const canAnimate = typeof Element.prototype.animate === "function";
+
+    const storage = {
+      get() {
+        try {
+          return sessionStorage.getItem("aperture") === "1";
+        } catch {
+          return false;
+        }
+      },
+      set(value) {
+        try {
+          if (value) sessionStorage.setItem("aperture", "1");
+          else sessionStorage.removeItem("aperture");
+        } catch {}
+      }
+    };
+
+    const setAngle = (deg) => {
+      blades.forEach((blade) => {
+        blade.style.transform = `rotate(${deg}deg)`;
+      });
+    };
+
+    // Rotate every blade on its pivot. Only `transform` changes, so the
+    // browser can run it on the compositor without repainting.
+    const swing = (from, to, duration) => {
+      const runs = blades.map((blade) =>
+        blade.animate([{ transform: `rotate(${from}deg)` }, { transform: `rotate(${to}deg)` }], {
+          duration,
+          easing: EASING,
+          fill: "forwards"
+        })
+      );
+      return runs[0].finished.then(() => {
+        setAngle(to);
+        runs.forEach((run) => run.cancel());
+      });
+    };
+
+    const hide = () => {
+      overlay.classList.remove("is-active");
+    };
+
+    // Arriving from a menu click: start fully closed, then open.
+    if (storage.get() && !reduceMotion.matches && canAnimate) {
+      storage.set(false);
+      setAngle(0);
+      overlay.classList.add("is-active");
+      requestAnimationFrame(() => {
+        swing(0, OPEN_ANGLE, OPEN_MS).then(hide, hide);
+      });
+    } else {
+      storage.set(false);
+    }
+
+    // Returning with the browser's Back button can restore a closed iris.
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) hide();
+    });
+
+    document.addEventListener("click", (event) => {
+      const link = event.target instanceof Element ? event.target.closest("#primary-navigation a") : null;
+      if (!link || reduceMotion.matches || !canAnimate) return;
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (link.target && link.target !== "_self") return;
+      const url = new URL(link.href, window.location.href);
+      if (url.origin !== window.location.origin) return;
+      if (url.pathname === window.location.pathname && url.search === window.location.search) return;
+
+      event.preventDefault();
+      setAngle(OPEN_ANGLE);
+      overlay.classList.add("is-active");
+      // Let the browser prepare the blade layers before they start moving.
+      requestAnimationFrame(() => {
+        swing(OPEN_ANGLE, 0, CLOSE_MS).then(() => {
+          storage.set(true);
+          window.location.href = url.href;
+        });
+      });
+    });
+  })();
+</script>
+
+<style is:global>
+  .aperture {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: none;
+    overflow: hidden;
+    pointer-events: none;
+    contain: strict;
+  }
+
+  .aperture.is-active {
+    display: block;
+    pointer-events: auto;
+  }
+
+  .aperture-defs {
+    position: absolute;
+  }
+
+  /* A square that covers the screen, like the drawing's "slice" fit. */
+  .aperture-stage {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100vw, 100vh);
+    height: max(100vw, 100vh);
+    transform: translate(-50%, -50%);
+  }
+
+  .aperture-arm {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 50%;
+  }
+
+  .aperture-blade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    transform-origin: var(--aperture-origin);
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+
+  .aperture-blade use {
+    fill: url(#aperture-blade-shade);
+    stroke: rgba(255, 250, 241, 0.16);
+    stroke-width: 0.45;
+    stroke-linejoin: round;
+  }
+</style>
