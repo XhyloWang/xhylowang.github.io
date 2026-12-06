@@ -32,6 +32,18 @@ const pivotX = PIVOT_RADIUS * Math.cos(STEP);
 const pivotY = PIVOT_RADIUS * Math.sin(STEP);
 const origin = `${(((pivotX + 100) / 200) * 100).toFixed(3)}% ${(((pivotY + 100) / 200) * 100).toFixed(3)}%`;
 const blades = Array.from({ length: BLADES }, (_, i) => (i * 360) / BLADES);
+
+// Real iris blades overlap in a circle: each one sits on top of the one
+// before it, all the way round. A flat stack can't do that, because the last
+// blade always ends up on top of the first. So the iris is drawn twice: the
+// lower copy is stacked 1..9, and the upper copy, stacked from blade 5 onward,
+// is shown only in the slice where the lower copy's first and last blades meet.
+const upperOrder = [...blades.slice(4), ...blades.slice(0, 4)];
+const seamSlice = "polygon(50% 50%, 191.0% -1.3%, 185.9% 113.4%, 113.4% 185.9%, -1.3% 191.0%)";
+const stages = [
+  { order: blades, clip: undefined },
+  { order: upperOrder, clip: seamSlice }
+];
 ---
 
 <div class="aperture" aria-hidden="true" style={`--aperture-origin: ${origin}`}>
@@ -44,17 +56,19 @@ const blades = Array.from({ length: BLADES }, (_, i) => (i * 360) / BLADES);
       <path id="aperture-blade-shape" d={bladePath} />
     </defs>
   </svg>
-  <div class="aperture-stage">
-    {
-      blades.map((angle) => (
-        <div class="aperture-arm" style={`transform: rotate(${angle}deg)`}>
-          <svg class="aperture-blade" viewBox="-100 -100 200 200" focusable="false">
-            <use href="#aperture-blade-shape" />
-          </svg>
-        </div>
-      ))
-    }
-  </div>
+  {
+    stages.map((stage) => (
+      <div class="aperture-stage" style={stage.clip ? `clip-path: ${stage.clip}` : undefined}>
+        {stage.order.map((angle) => (
+          <div class="aperture-arm" style={`transform: rotate(${angle}deg)`}>
+            <svg class="aperture-blade" viewBox="-100 -100 200 200" focusable="false">
+              <use href="#aperture-blade-shape" />
+            </svg>
+          </div>
+        ))}
+      </div>
+    ))
+  }
 </div>
 
 <script is:inline>
