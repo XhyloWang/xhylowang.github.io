@@ -213,7 +213,7 @@ Path: `/` Source: `src/pages/index.astro`
 
 **`home.hero.h1`** Main heading. "Xhylo!" is wrapped in its own span and sits on its own line. It is written in `src/pages/index.astro`, not taken from the site name.
 
-> Hi, we are Xhylo!
+> Hi! We are Xhylo!
 
 **`home.hero.identity_1`** First item in the short identity list under the heading.
 
