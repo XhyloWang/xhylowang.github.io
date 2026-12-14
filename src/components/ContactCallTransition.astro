@@ -77,6 +77,10 @@ import ClientCat from "./cats/ClientCat.astro";
       <path class="ci-bubble-shape" d="M196 22 H264 a16 16 0 0 1 16 16 V82 a16 16 0 0 1 -16 16 H238 L224 114 L222 98 H196 a16 16 0 0 1 -16 -16 V38 a16 16 0 0 1 16 -16 Z" />
       <text class="ci-emoji ci-emoji-4" x="230" y="75" text-anchor="middle">👍</text>
     </g>
+    <g class="ci-caption">
+      <rect class="ci-caption-pill" x="230" y="400" width="340" height="40" rx="20" />
+      <text class="ci-caption-text" x="400" y="427" text-anchor="middle">Tell us when. We’ll be there.</text>
+    </g>
   </svg>
   <div class="call-intro-fade"></div>
   <button class="call-intro-skip" type="button">Skip</button>
@@ -230,6 +234,8 @@ import ClientCat from "./cats/ClientCat.astro";
   .call-intro .ci-phone-screen { fill: #8fb4ff; }
   .call-intro .ci-ring path { fill: none; stroke: #0051d8; stroke-width: 4; stroke-linecap: round; }
   .call-intro .ci-bubble-shape { fill: #ffffff; stroke: #0a2470; stroke-width: 3; stroke-linejoin: round; }
+  .call-intro .ci-caption-pill { fill: #ffffff; stroke: #0a2470; stroke-width: 2; }
+  .call-intro .ci-caption-text { fill: #0a2470; font: 700 19px/1 system-ui, sans-serif; letter-spacing: 0.01em; }
   .call-intro .ci-emoji { font: 34px/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
 
   .call-intro svg g,
@@ -239,7 +245,10 @@ import ClientCat from "./cats/ClientCat.astro";
   }
 
   .call-intro .ci-ring,
+  .call-intro .ci-caption,
   .call-intro .ci-bubble,
+  .call-intro .ci-caption-pill { fill: #ffffff; stroke: #0a2470; stroke-width: 2; }
+  .call-intro .ci-caption-text { fill: #0a2470; font: 700 19px/1 system-ui, sans-serif; letter-spacing: 0.01em; }
   .call-intro .ci-emoji {
     opacity: 0;
   }
@@ -269,6 +278,7 @@ import ClientCat from "./cats/ClientCat.astro";
   .call-intro.is-playing .ci-bounce { animation-name: ci-bounce; transform-origin: 50% 100%; }
   .call-intro.is-playing .ci-bounce-late { animation-delay: 90ms; }
   .call-intro.is-playing .call-intro-fade { animation-name: ci-fade; }
+  .call-intro.is-playing .ci-caption { animation-name: ci-caption; }
 
   @keyframes ci-scene {
     0% { opacity: 0; }
@@ -340,6 +350,11 @@ import ClientCat from "./cats/ClientCat.astro";
     89% { transform: translateY(0) scale(1.03, 0.96); animation-timing-function: ease-out; }
     92% { transform: translateY(-8px) scale(1, 1); animation-timing-function: ease-in; }
     95%, 100% { transform: translateY(0) scale(1, 1); }
+  }
+
+  @keyframes ci-caption {
+    0%, 81% { opacity: 0; transform: translateY(10px); animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+    86%, 100% { opacity: 1; transform: translateY(0); }
   }
 
   @keyframes ci-fade {
