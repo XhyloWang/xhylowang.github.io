@@ -13,7 +13,7 @@ coverImageIndex: 6
 summary: Spectacular evening of music, talent and unforgettable performance by
   Lynnette.
 cardSummary: Spectacular evening of music, talent and unforgettable performance by
-  Lynnette and her wonderful friends.
+  Lynnette
 guidedContext: godgoidgjigjdoigjdfoigjdoigjdoigjoigjdfoigjdiogjdoigjdoigjdoigjofidjdoijgfdoigjdfiogodigoidjogijdfoifjdgoidjogijfgdjgojgod
 coverImage: /images/galleries/lynette-recital/image-006-large.webp
 ---

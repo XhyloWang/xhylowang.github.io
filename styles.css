@@ -374,16 +374,6 @@ p {
   gap: 8px;
 }
 
-.identity-list li:not(:last-child)::after {
-  content: "";
-  display: block;
-  width: 3px;
-  height: 3px;
-  border-radius: 999px;
-  background: currentColor;
-  opacity: 0.55;
-}
-
 .home-intro-block .hero-lede {
   max-width: 520px;
   margin: 0;
@@ -861,7 +851,7 @@ p {
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
 }
 
 .home-social-grid {
@@ -2070,7 +2060,7 @@ p {
   }
 
   .work-card .card-summary {
-    -webkit-line-clamp: 3;
+    -webkit-line-clamp: 4;
   }
 
   .work-grid {
