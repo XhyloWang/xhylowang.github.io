@@ -203,9 +203,16 @@ import XhyloCat from "./cats/XhyloCat.astro";
     overflow: visible;
   }
 
+  /* Phones in portrait: the scene is wider than the screen, so centre it
+     exactly (grid centring lets an oversized child spill to the right). */
   @media (orientation: portrait) {
     .video-intro-scene {
+      position: absolute;
+      top: 50%;
+      left: 50%;
       width: 130vw;
+      max-width: none;
+      translate: -50% -50%;
     }
   }
 
