@@ -136,6 +136,19 @@ const stages = [
       storage.set(false);
     }
 
+    // Close the iris over the page, then open the next page behind it.
+    const closeAndGo = (href) => {
+      setAngle(OPEN_ANGLE);
+      overlay.classList.add("is-active");
+      // Let the browser prepare the blade layers before they start moving.
+      requestAnimationFrame(() => {
+        swing(OPEN_ANGLE, 0, CLOSE_MS).then(() => {
+          storage.set(true);
+          window.location.href = href;
+        });
+      });
+    };
+
     // Returning with the browser's Back button can restore a closed iris.
     window.addEventListener("pageshow", (event) => {
       if (event.persisted) hide();
@@ -151,15 +164,16 @@ const stages = [
       if (url.pathname === window.location.pathname && url.search === window.location.search) return;
 
       event.preventDefault();
-      setAngle(OPEN_ANGLE);
-      overlay.classList.add("is-active");
-      // Let the browser prepare the blade layers before they start moving.
-      requestAnimationFrame(() => {
-        swing(OPEN_ANGLE, 0, CLOSE_MS).then(() => {
-          storage.set(true);
-          window.location.href = url.href;
-        });
-      });
+      closeAndGo(url.href);
+    });
+
+    // Other intros (e.g. the Photography cat) hand over to the iris with
+    // document.dispatchEvent(new CustomEvent("aperture:navigate", { detail: { href } })).
+    document.addEventListener("aperture:navigate", (event) => {
+      const href = event.detail && event.detail.href;
+      if (!href) return;
+      if (reduceMotion.matches || !canAnimate) window.location.href = href;
+      else closeAndGo(href);
     });
   })();
 </script>
