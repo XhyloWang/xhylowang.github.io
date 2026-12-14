@@ -127,10 +127,60 @@ p {
   align-items: center;
 }
 
-.brand img {
+.brand {
+  --brand-height: clamp(24px, 2.2vw, 30px);
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  transform-origin: left center;
+  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.brand-letters {
   display: block;
   width: auto;
-  height: clamp(24px, 2.2vw, 30px);
+  height: var(--brand-height);
+}
+
+/* The O in the logo is drawn slightly wider than tall (105 x 96). Keep a
+   round copy so it can spin without wobbling, and stretch its box to
+   match the original shape. */
+.brand-o {
+  display: block;
+  width: calc(var(--brand-height) * 105 / 96);
+  height: var(--brand-height);
+}
+
+.brand-o-shape {
+  display: block;
+  width: var(--brand-height);
+  height: var(--brand-height);
+  transform: scaleX(calc(105 / 96));
+  transform-origin: left center;
+}
+
+.brand-o-spin {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .brand:hover .brand-mark {
+    transform: scale(1.08) translateY(-1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark {
+    transition: none;
+  }
+
+  .brand:hover .brand-mark {
+    transform: none;
+  }
 }
 
 .nav {
@@ -2327,8 +2377,8 @@ p {
     backdrop-filter: blur(18px) saturate(1.08);
   }
 
-  .brand img {
-    height: 24px;
+  .brand {
+    --brand-height: 24px;
   }
 
   .nav-toggle {
