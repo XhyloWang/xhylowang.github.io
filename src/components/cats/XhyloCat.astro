@@ -1,0 +1,60 @@
+---
+// The Xhylo cat (blue, XHYLO t-shirt), drawn facing right and centred on
+// x = 230 in an 800 x 450 SVG scene. Always smiling. Wrap it in a <g> to
+// move or animate it. Anything passed in the slot (camera, phone) is drawn
+// on top.
+---
+
+<path class="cat-tail cat-tail-left" d="M168 360 C120 350 110 290 140 262" />
+<ellipse class="cat-xhylo-fur" cx="230" cy="322" rx="72" ry="66" />
+<ellipse class="cat-belly" cx="238" cy="334" rx="40" ry="42" />
+<!-- t-shirt -->
+<path class="cat-xhylo-shirt" d="M200 262 A72 66 0 0 0 172.7 362 H287.3 A72 66 0 0 0 260 262 Q230 282 200 262 Z" />
+<text class="cat-shirt-text" x="230" y="320" text-anchor="middle">XHYLO</text>
+<path class="cat-xhylo-fur" d="M176 178 L170 116 L218 156 Z" />
+<path class="cat-xhylo-fur" d="M244 156 L292 116 L286 178 Z" />
+<path class="cat-ear-in" d="M182 168 L180 134 L206 156 Z" />
+<path class="cat-ear-in" d="M256 156 L282 134 L280 168 Z" />
+<circle class="cat-xhylo-fur" cx="231" cy="214" r="62" />
+<g class="cat-eyes-open">
+  <circle class="cat-eye" cx="214" cy="210" r="7.5" />
+  <circle class="cat-eye" cx="256" cy="210" r="7.5" />
+  <circle class="cat-glint" cx="216.5" cy="207.5" r="2.4" />
+  <circle class="cat-glint" cx="258.5" cy="207.5" r="2.4" />
+</g>
+<g class="cat-eyes-happy">
+  <path class="cat-line" d="M205 212 Q214 200 223 212" />
+  <path class="cat-line" d="M247 212 Q256 200 265 212" />
+</g>
+<ellipse class="cat-blush" cx="200" cy="230" rx="9" ry="5" />
+<ellipse class="cat-blush" cx="268" cy="230" rx="9" ry="5" />
+<path class="cat-nose" d="M229 224 L239 224 L234 230 Z" />
+<path class="cat-line" d="M221 234 Q234 250 247 234" />
+<path class="cat-whisker" d="M194 228 L166 222 M194 234 L166 236 M274 228 L302 222 M274 234 L302 236" />
+<slot />
+
+<style is:global>
+  .cat-art .cat-xhylo-fur { fill: #3d7bea; }
+  .cat-art .cat-client-fur { fill: #f6a85c; }
+  .cat-art .cat-belly { fill: rgba(255, 255, 255, 0.55); }
+  .cat-art .cat-ear-in { fill: #ffc4d6; }
+  .cat-art .cat-stripe { fill: none; stroke: #d9843a; stroke-width: 5; stroke-linecap: round; }
+  .cat-art .cat-eye { fill: #0b1a3a; }
+  .cat-art .cat-glint { fill: #ffffff; }
+  .cat-art .cat-nose { fill: #ff8fab; }
+  .cat-art .cat-blush { fill: #ff9bb5; opacity: 0.55; }
+  .cat-art .cat-line { fill: none; stroke: #0b1a3a; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+  .cat-art .cat-whisker { fill: none; stroke: rgba(11, 26, 58, 0.45); stroke-width: 2; stroke-linecap: round; }
+  .cat-art .cat-tail { fill: none; stroke-width: 18; stroke-linecap: round; }
+  .cat-art .cat-tail-left { stroke: #3d7bea; }
+  .cat-art .cat-tail-right { stroke: #f6a85c; }
+  .cat-art .cat-xhylo-shirt { fill: #0a2470; }
+  .cat-art .cat-shirt-text { fill: #ffffff; font: 800 15px/1 system-ui, sans-serif; letter-spacing: 0.12em; }
+  .cat-art .cat-jacket { fill: #2b3245; }
+  .cat-art .cat-shirt-v { fill: #ffffff; }
+  .cat-art .cat-tie { fill: #d6334a; }
+  .cat-art .cat-lapel { fill: none; stroke: #4a5470; stroke-width: 3; stroke-linecap: round; }
+  .cat-art .cat-button { fill: #11151f; }
+  .cat-art .cat-paw { fill: #ffffff; stroke: rgba(11, 26, 58, 0.18); stroke-width: 2; }
+  .cat-art .cat-eyes-happy { opacity: 0; }
+</style>

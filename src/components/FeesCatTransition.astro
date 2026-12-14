@@ -4,10 +4,12 @@
 // the client cat pays on the card terminal, and both cats celebrate.
 // About 5 seconds, then the Fees page opens. Click, tap, Skip or Escape
 // jumps straight to the page. Visitors who prefer reduced motion skip it.
+import XhyloCat from "./cats/XhyloCat.astro";
+import ClientCat from "./cats/ClientCat.astro";
 ---
 
 <div class="fees-cats" role="dialog" aria-modal="true" aria-label="Opening our fees" hidden>
-  <svg class="fees-cats-scene" viewBox="0 0 800 450" aria-hidden="true">
+  <svg class="fees-cats-scene cat-art" viewBox="0 0 800 450" aria-hidden="true">
     <defs>
       <linearGradient id="fc-card" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0" stop-color="#2f7bff" />
@@ -21,32 +23,7 @@
     <!-- Xhylo cat (photographer), facing right -->
     <g class="fc-enter-left">
       <g class="fc-bounce">
-        <path class="fc-tail fc-tail-left" d="M168 360 C120 350 110 290 140 262" />
-        <ellipse class="fc-xhylo-fur" cx="230" cy="322" rx="72" ry="66" />
-        <ellipse class="fc-belly" cx="238" cy="334" rx="40" ry="42" />
-        <path class="fc-xhylo-fur" d="M176 178 L170 116 L218 156 Z" />
-        <path class="fc-xhylo-fur" d="M244 156 L292 116 L286 178 Z" />
-        <path class="fc-ear-in" d="M182 168 L180 134 L206 156 Z" />
-        <path class="fc-ear-in" d="M256 156 L282 134 L280 168 Z" />
-        <circle class="fc-xhylo-fur" cx="231" cy="214" r="62" />
-        <g class="fc-eyes-open">
-          <circle class="fc-eye" cx="214" cy="210" r="7.5" />
-          <circle class="fc-eye" cx="256" cy="210" r="7.5" />
-          <circle class="fc-glint" cx="216.5" cy="207.5" r="2.4" />
-          <circle class="fc-glint" cx="258.5" cy="207.5" r="2.4" />
-        </g>
-        <g class="fc-eyes-happy">
-          <path class="fc-line" d="M205 212 Q214 200 223 212" />
-          <path class="fc-line" d="M247 212 Q256 200 265 212" />
-        </g>
-        <ellipse class="fc-blush" cx="200" cy="230" rx="9" ry="5" />
-        <ellipse class="fc-blush" cx="268" cy="230" rx="9" ry="5" />
-        <path class="fc-nose" d="M229 224 L239 224 L234 230 Z" />
-        <path class="fc-line" d="M224 236 Q229 242 234 236 Q239 242 244 236" />
-        <path class="fc-whisker" d="M194 228 L166 222 M194 234 L166 236 M274 228 L302 222 M274 234 L302 236" />
-        <!-- scarf with the brand name -->
-        <path class="fc-scarf" d="M184 262 Q231 284 278 262 L280 276 Q231 298 182 276 Z" />
-        <text class="fc-scarf-text" x="231" y="285" text-anchor="middle">XHYLO</text>
+        <XhyloCat />
 
         <!-- camera, raised to the eye -->
         <g class="fc-camera">
@@ -101,31 +78,7 @@
     <!-- client cat, facing left -->
     <g class="fc-enter-right">
       <g class="fc-bounce fc-bounce-late">
-        <path class="fc-tail fc-tail-right" d="M632 360 C680 350 690 290 660 262" />
-        <ellipse class="fc-client-fur" cx="570" cy="322" rx="72" ry="66" />
-        <ellipse class="fc-belly" cx="562" cy="334" rx="40" ry="42" />
-        <path class="fc-client-fur" d="M514 178 L508 116 L556 156 Z" />
-        <path class="fc-client-fur" d="M582 156 L630 116 L624 178 Z" />
-        <path class="fc-ear-in" d="M520 168 L518 134 L544 156 Z" />
-        <path class="fc-ear-in" d="M594 156 L620 134 L618 168 Z" />
-        <circle class="fc-client-fur" cx="569" cy="214" r="62" />
-        <path class="fc-stripe" d="M560 154 L562 172 M572 152 L572 172 M584 154 L582 172" />
-        <g class="fc-eyes-open">
-          <circle class="fc-eye" cx="544" cy="210" r="7.5" />
-          <circle class="fc-eye" cx="586" cy="210" r="7.5" />
-          <circle class="fc-glint" cx="541.5" cy="207.5" r="2.4" />
-          <circle class="fc-glint" cx="583.5" cy="207.5" r="2.4" />
-        </g>
-        <g class="fc-eyes-happy">
-          <path class="fc-line" d="M535 212 Q544 200 553 212" />
-          <path class="fc-line" d="M577 212 Q586 200 595 212" />
-        </g>
-        <ellipse class="fc-blush fc-client-blush" cx="530" cy="230" rx="9" ry="5" />
-        <ellipse class="fc-blush fc-client-blush" cx="600" cy="230" rx="9" ry="5" />
-        <path class="fc-nose" d="M561 224 L571 224 L566 230 Z" />
-        <path class="fc-line fc-mouth-plain" d="M558 238 L574 238" />
-        <path class="fc-line fc-mouth-smile" d="M554 234 Q566 248 578 234" />
-        <path class="fc-whisker" d="M526 228 L498 222 M526 234 L498 236 M606 228 L634 222 M606 234 L634 236" />
+        <ClientCat />
         <circle class="fc-paw" cx="514" cy="292" r="13" />
       </g>
     </g>
@@ -279,22 +232,8 @@
 
   /* Colours and strokes */
   .fees-cats .fc-shadow { fill: rgba(10, 36, 112, 0.12); }
-  .fees-cats .fc-xhylo-fur { fill: #3d7bea; }
   .fees-cats .fc-client-fur { fill: #f6a85c; }
-  .fees-cats .fc-belly { fill: rgba(255, 255, 255, 0.55); }
-  .fees-cats .fc-ear-in { fill: #ffc4d6; }
-  .fees-cats .fc-stripe { fill: none; stroke: #d9843a; stroke-width: 5; stroke-linecap: round; }
-  .fees-cats .fc-eye { fill: #0b1a3a; }
   .fees-cats .fc-glint { fill: #ffffff; }
-  .fees-cats .fc-nose { fill: #ff8fab; }
-  .fees-cats .fc-blush { fill: #ff9bb5; opacity: 0.55; }
-  .fees-cats .fc-line { fill: none; stroke: #0b1a3a; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
-  .fees-cats .fc-whisker { fill: none; stroke: rgba(11, 26, 58, 0.45); stroke-width: 2; stroke-linecap: round; }
-  .fees-cats .fc-tail { fill: none; stroke-width: 18; stroke-linecap: round; }
-  .fees-cats .fc-tail-left { stroke: #3d7bea; }
-  .fees-cats .fc-tail-right { stroke: #f6a85c; }
-  .fees-cats .fc-scarf { fill: #0a2470; }
-  .fees-cats .fc-scarf-text { fill: #ffffff; font: 800 11px/1 system-ui, sans-serif; letter-spacing: 0.12em; }
   .fees-cats .fc-paw { fill: #ffffff; stroke: rgba(11, 26, 58, 0.18); stroke-width: 2; }
   .fees-cats .fc-camera-body { fill: #1b2547; }
   .fees-cats .fc-camera-top { fill: #2c3a6b; }
@@ -327,9 +266,6 @@
   }
 
   /* Resting state before and after the story: hidden props. */
-  .fees-cats .fc-eyes-happy,
-  .fees-cats .fc-mouth-smile,
-  .fees-cats .fc-client-blush,
   .fees-cats .fc-burst,
   .fees-cats .fc-photo,
   .fees-cats .fc-terminal-wrap,
@@ -356,9 +292,6 @@
   .fees-cats.is-playing ~ .fees-cats-flash,
   .fees-cats.is-playing .fees-cats-flash { animation-name: fc-flash; }
   .fees-cats.is-playing .fc-photo { animation-name: fc-photo; transform-origin: 50% 0; }
-  .fees-cats.is-playing .fc-mouth-plain { animation-name: fc-hide-at-52; }
-  .fees-cats.is-playing .fc-mouth-smile,
-  .fees-cats.is-playing .fc-client-blush { animation-name: fc-show-at-52; }
   .fees-cats.is-playing .fc-heart { animation-name: fc-heart; }
   .fees-cats.is-playing .fc-heart-2 { animation-delay: 160ms; }
   .fees-cats.is-playing .fc-heart-3 { animation-delay: 320ms; }
@@ -366,19 +299,19 @@
   .fees-cats.is-playing .fc-card { animation-name: fc-card; }
   .fees-cats.is-playing .fc-paid { animation-name: fc-show-at-80; }
   .fees-cats.is-playing .fc-terminal { animation-name: fc-terminal-beep; }
-  .fees-cats.is-playing .fc-eyes-open { animation-name: fc-hide-at-80; }
-  .fees-cats.is-playing .fc-eyes-happy { animation-name: fc-show-at-80; }
+  .fees-cats.is-playing .cat-eyes-open { animation-name: fc-hide-at-80; }
+  .fees-cats.is-playing .cat-eyes-happy { animation-name: fc-show-at-80; }
   .fees-cats.is-playing .fc-bounce { animation-name: fc-bounce; transform-origin: 50% 100%; }
   .fees-cats.is-playing .fc-bounce-late { animation-delay: 90ms; }
   .fees-cats.is-playing .fc-sparkles { animation-name: fc-sparkles; }
   .fees-cats.is-playing .fc-caption { animation-name: fc-caption; }
   .fees-cats.is-playing .fees-cats-scene { animation-name: fc-scene; }
-  .fees-cats.is-playing .fc-tail-left,
-  .fees-cats.is-playing .fc-tail-right {
+  .fees-cats.is-playing .cat-tail-left,
+  .fees-cats.is-playing .cat-tail-right {
     animation: fc-tail 900ms ease-in-out infinite alternate;
     transform-origin: 0% 100%;
   }
-  .fees-cats.is-playing .fc-tail-right { transform-origin: 100% 100%; animation-direction: alternate-reverse; }
+  .fees-cats.is-playing .cat-tail-right { transform-origin: 100% 100%; animation-direction: alternate-reverse; }
 
   @keyframes fc-scene {
     0% { opacity: 0; }

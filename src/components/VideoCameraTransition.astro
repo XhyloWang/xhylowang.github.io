@@ -1,7 +1,7 @@
 ---
 // Plays when a visitor clicks a link to the Videography page: a clapper
 // board (scribbles only, no real details) claps shut, then a video camera
-// with a blinking red recording light rolls toward the viewer while a boom
+// with a blinking red recording light glides toward the viewer while a boom
 // shotgun mic hangs overhead in the background. About 4 seconds, then the
 // Videography page opens. Click, tap, Skip or Escape jumps straight there.
 // Visitors who prefer reduced motion skip it.
@@ -31,15 +31,16 @@
 
     <ellipse cx="400" cy="250" rx="380" ry="230" fill="url(#vi-spot)" />
 
-    <!-- Boom pole and shotgun mic, in the background -->
+    <!-- Boom pole rising from the lower right, shotgun mic hanging from its tip
+         and angled down toward the subject, in the background -->
     <g class="vi-boom">
       <g class="vi-boom-sway">
-        <path class="vi-pole" d="M820 18 L520 92" />
-        <rect class="vi-mount" x="500" y="80" width="34" height="26" rx="6" />
+        <path class="vi-pole" d="M900 400 L560 74" />
+        <rect class="vi-mount" x="540" y="60" width="30" height="26" rx="6" />
         <g class="vi-mic-tilt">
-          <rect class="vi-mic" x="360" y="94" width="160" height="20" rx="10" />
-          <path class="vi-mic-grille" d="M376 98 v12 M388 98 v12 M400 98 v12 M412 98 v12 M424 98 v12 M436 98 v12" />
-          <rect class="vi-mic-cap" x="356" y="95" width="16" height="18" rx="8" />
+          <rect class="vi-mic" x="545" y="84" width="20" height="130" rx="10" />
+          <path class="vi-mic-grille" d="M549 120 h12 M549 132 h12 M549 144 h12 M549 156 h12 M549 168 h12 M549 180 h12" />
+          <rect class="vi-mic-cap" x="546" y="200" width="18" height="18" rx="8" />
         </g>
       </g>
     </g>
@@ -47,8 +48,6 @@
     <!-- Video camera facing the viewer -->
     <g class="vi-camera">
       <g class="vi-camera-roll">
-        <path class="vi-leg" d="M400 300 L320 420 M400 300 L480 420 M400 300 L400 430" />
-        <rect class="vi-head" x="372" y="290" width="56" height="18" rx="5" />
         <rect class="vi-handle" x="338" y="118" width="124" height="16" rx="8" />
         <rect class="vi-handle" x="350" y="126" width="12" height="38" rx="4" />
         <rect class="vi-handle" x="438" y="126" width="12" height="38" rx="4" />
@@ -220,8 +219,6 @@
   .video-intro .vi-mic { fill: #8d97b5; }
   .video-intro .vi-mic-grille { fill: none; stroke: #5a6a95; stroke-width: 2; }
   .video-intro .vi-mic-cap { fill: #3a4670; }
-  .video-intro .vi-leg { fill: none; stroke: #2c3a6b; stroke-width: 9; stroke-linecap: round; }
-  .video-intro .vi-head { fill: #2c3a6b; }
   .video-intro .vi-handle { fill: #2c3a6b; }
   .video-intro .vi-viewfinder { fill: #1b2547; }
   .video-intro .vi-body { fill: #24304f; stroke: #3a4a7a; stroke-width: 2; }
@@ -245,9 +242,9 @@
 
   /* Fixed tilt of the mic, pivoting on its mount (not on its own centre). */
   .video-intro svg .vi-mic-tilt {
-    transform: rotate(-14deg);
+    transform: rotate(32deg);
     transform-box: view-box;
-    transform-origin: 470px 104px;
+    transform-origin: 555px 84px;
   }
 
   .video-intro .vi-camera,
@@ -268,11 +265,10 @@
   .video-intro.is-playing .vi-clap-stick { animation-name: vi-clap; transform-origin: 2% 100%; }
   .video-intro.is-playing .vi-clap-lines { animation-name: vi-clap-lines; }
   .video-intro.is-playing .vi-camera { animation-name: vi-camera; }
-  .video-intro.is-playing .vi-camera-roll { animation-name: vi-roll; }
   .video-intro.is-playing .vi-boom { animation-name: vi-boom; }
   .video-intro.is-playing .vi-boom-sway {
-    animation: vi-sway 1.6s ease-in-out infinite alternate;
-    transform-origin: 100% 0;
+    animation: vi-sway 2.4s ease-in-out infinite alternate;
+    transform-origin: 100% 100%;
   }
   .video-intro.is-playing .vi-rec {
     animation: vi-blink 1s steps(1, end) infinite;
@@ -311,18 +307,9 @@
 
   /* Camera rolls toward the viewer, ending big in the frame. */
   @keyframes vi-camera {
-    0%, 34% { opacity: 0; transform: scale(0.54); }
-    42% { opacity: 1; transform: scale(0.62); animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0); }
-    96%, 100% { opacity: 1; transform: scale(1.6) translateY(10px); }
-  }
-
-  /* A gentle rocking roll so it feels like it is moving on wheels. */
-  @keyframes vi-roll {
-    0%, 42% { transform: rotate(0deg); }
-    55% { transform: rotate(-1.5deg); }
-    68% { transform: rotate(1.2deg); }
-    82% { transform: rotate(-0.8deg); }
-    100% { transform: rotate(0deg); }
+    0%, 34% { opacity: 0; transform: scale(0.62); animation-timing-function: ease-out; }
+    40% { opacity: 1; transform: scale(0.62); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    96%, 100% { opacity: 1; transform: scale(1.7); }
   }
 
   @keyframes vi-boom {
@@ -331,8 +318,8 @@
   }
 
   @keyframes vi-sway {
-    from { transform: rotate(-1.5deg); }
-    to { transform: rotate(1.5deg); }
+    from { transform: rotate(-0.6deg); }
+    to { transform: rotate(0.6deg); }
   }
 
   @keyframes vi-blink {

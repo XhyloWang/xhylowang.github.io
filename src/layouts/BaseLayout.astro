@@ -2,6 +2,7 @@
 import ApertureTransition from "@components/ApertureTransition.astro";
 import FeesCatTransition from "@components/FeesCatTransition.astro";
 import VideoCameraTransition from "@components/VideoCameraTransition.astro";
+import ContactCallTransition from "@components/ContactCallTransition.astro";
 import Nav from "@components/Nav.astro";
 import Footer from "@components/Footer.astro";
 import FloatingContactButton from "@components/FloatingContactButton.astro";
@@ -47,6 +48,7 @@ const ogImage = image ? new URL(image, Astro.site).toString() : undefined;
     <ApertureTransition />
     <FeesCatTransition />
     <VideoCameraTransition />
+    <ContactCallTransition />
     <Nav active={active} />
     <main class:list={[{ "home-page": active === "home" }]}>
       <slot />
