@@ -229,7 +229,7 @@ Path: `/` Source: `src/pages/index.astro`
 
 **`home.hero.lede`** Introductory paragraph under the identity list.
 
-> We’re a photographer and videographer based in Singapore, covering corporate events, private celebrations, and social content shoots and more!
+> We’re a photographer and videographer agency based in Singapore, covering corporate events, private celebrations, and social content shoots and more!
 
 **`home.hero.primary_button`** Primary hero button that scrolls to the photography section.
 
