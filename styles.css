@@ -1,11 +1,11 @@
 :root {
   color-scheme: light;
-  --paper: #dce8fb;
+  --paper: #ffffff;
   --paper-bright: #ffffff;
-  --paper-deep: #c3d7f7;
-  --paper-subtle-deep: #d0e0fa;
+  --paper-deep: #b9dcff;
+  --paper-subtle-deep: #d4ebff;
   --ink: #0b1a3a;
-  --muted: #4a5878;
+  --muted: #3d4c6d;
   --faint: rgba(11, 26, 58, 0.62);
   --hairline: rgba(11, 26, 58, 0.12);
   --soft-line: rgba(11, 26, 58, 0.075);
@@ -38,8 +38,7 @@ body {
   margin: 0;
   overflow-x: clip;
   background:
-    radial-gradient(circle at top left, rgba(236, 243, 254, 0.9), transparent 29rem),
-    linear-gradient(180deg, var(--paper) 0%, #e3edfc 44%, var(--paper) 100%);
+    linear-gradient(180deg, #bfe0ff 0, #dff0ff 420px, #ffffff 860px, #ffffff 100%);
   color: var(--ink);
   font-size: 18px;
   line-height: 1.5;
@@ -118,7 +117,7 @@ p {
   width: 100%;
   margin: 0 auto;
   padding: 22px max(var(--gutter), calc((100vw - var(--max)) / 2));
-  background: rgba(220, 232, 251, 0.86);
+  background: rgba(255, 255, 255, 0.84);
   -webkit-backdrop-filter: blur(18px) saturate(1.08);
   backdrop-filter: blur(18px) saturate(1.08);
 }
@@ -2321,7 +2320,7 @@ p {
     border: 1px solid rgba(11, 26, 58, 0.08);
     border-radius: 999px;
     padding: 10px 12px 10px 18px;
-    background: rgba(220, 232, 251, 0.86);
+    background: rgba(255, 255, 255, 0.84);
     box-shadow: 0 18px 50px rgba(11, 38, 110, 0.08);
     -webkit-backdrop-filter: blur(18px) saturate(1.08);
     backdrop-filter: blur(18px) saturate(1.08);
@@ -2741,4 +2740,47 @@ main h2[id] {
   .home-social-desktop-only {
     display: none;
   }
+}
+
+
+/* ------------------------------------------------------------------
+   Sky blue and navy theme, matching the Xhylo logo.
+   Sections alternate white and sky blue; the featured film and the
+   footer are navy. Soft blue light shapes give the hero some depth.
+   ------------------------------------------------------------------ */
+.home-hero::before {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(0, 109, 235, 0.22), transparent 34%),
+    radial-gradient(circle at 6% 92%, rgba(0, 81, 216, 0.14), transparent 40%),
+    linear-gradient(165deg, #b5dbff 0%, #d4ebff 55%, #eef7ff 100%);
+}
+
+.home-section::before {
+  background: #ffffff;
+}
+
+.home-section:nth-of-type(even)::before {
+  background: linear-gradient(180deg, #d4ebff 0%, #e6f4ff 100%);
+}
+
+.home-contact::before,
+.home-contact:nth-of-type(even)::before {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(0, 109, 235, 0.18), transparent 55%),
+    linear-gradient(180deg, #c4e2ff 0%, #9fceff 100%);
+}
+
+.home-page .home-event-film::before,
+.home-page .home-event-film:nth-of-type(even)::before {
+  background:
+    radial-gradient(circle at 15% 0%, rgba(0, 109, 235, 0.35), transparent 45%),
+    linear-gradient(180deg, #0a2470 0%, #071a55 100%);
+}
+
+.site-footer {
+  border-top: 4px solid #006deb;
+}
+
+.home-contact .eyebrow {
+  color: #0a2470;
 }
