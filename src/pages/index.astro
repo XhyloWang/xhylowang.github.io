@@ -11,7 +11,7 @@ import type { PhotographyEntry } from "@lib/content";
 import { getGalleryCover, getGalleryImages, getHomePortraitCover, getMediumPortraitImages } from "@lib/gallery-images";
 import type { GalleryImage } from "@lib/gallery-images";
 import EventFilmFeature from "@components/EventFilmFeature.astro";
-import { featuredEventFilm, sections, site } from "@lib/site";
+import { featuredEventFilm, homeCarousel, sections, site } from "@lib/site";
 
 // Placeholder galleries (tagged "placeholder") show on the Photography page only, not on the home page.
 const photos = published(await getCollection("photography")).filter((photo) => !photo.data.tags.includes("placeholder"));
@@ -51,11 +51,16 @@ if (walkingTourEntry) {
   if (secondLast) portraitImages.push(secondLast);
 }
 
-const carouselSlides = portraitImages.slice(0, 5).map((image, index) => ({
+const autoSlides = portraitImages.slice(0, 5).map((image, index) => ({
   portrait: image.medium || image.large || image.thumb || "",
   landscape: corporateCovers[index % corporateCovers.length] || image.medium || image.large || image.thumb || "",
   alt: "Featured portfolio image"
 }));
+// Hand-picked photos from homeCarousel in src/lib/site.ts.
+const carouselSlides = [
+  ...autoSlides.slice(0, homeCarousel.keepAutoSlides),
+  ...homeCarousel.extraImages.map((image) => ({ portrait: image.src, landscape: image.src, alt: image.alt }))
+];
 
 const visibleCoverPhoto = allRankedPhotos.find((photo) => !photo.data.hidden);
 const pageCover = visibleCoverPhoto
@@ -99,7 +104,7 @@ const ogImage = carouselSlides[0]?.portrait || pageCover;
                   <source media="(max-width: 810px)" srcset={slide.landscape} />
                   <img
                     src={slide.portrait}
-                    alt={`${slide.alt} ${index + 1}`}
+                    alt={slide.alt === "Featured portfolio image" ? `${slide.alt} ${index + 1}` : slide.alt}
                     loading={index === 0 ? "eager" : "lazy"}
                     fetchpriority={index === 0 ? "high" : "auto"}
                     decoding="async"

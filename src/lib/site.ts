@@ -54,6 +54,16 @@ export const moreEventFilms = [
   }
 ];
 
+// Home page photo carousel: keep this many of the automatically chosen
+// gallery photos, then add these hand-picked photos after them.
+export const homeCarousel = {
+  keepAutoSlides: 1,
+  extraImages: [
+    { src: "/images/home/violinist-bow.webp", alt: "Violinist taking a bow on stage after the recital" },
+    { src: "/images/home/piano-and-violin.webp", alt: "Pianist and violinist performing together on stage" }
+  ]
+};
+
 export const pricing = {
   photography: {
     halfDay: 600,
