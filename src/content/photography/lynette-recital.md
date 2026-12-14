@@ -10,9 +10,8 @@ featuredRank: 10
 categoryRank: 10
 publishStatus: published
 coverImageIndex: 6
-summary: Lynette’s flagship recital marked a homecoming at seventy, bringing her
-  music back to the stage. The gallery gives her a lasting record of the
-  occasion to share with those close to her.
+summary: Spectacular evening of music, talent and unforgettable performance by
+  Lynnette.
 cardSummary: Spectacular evening of music, talent and unforgettable performance by
   Lynnette and her wonderful friends.
 guidedContext: godgoidgjigjdoigjdfoigjdoigjdoigjoigjdfoigjdiogjdoigjdoigjdoigjofidjdoijgfdoigjdfiogodigoidjogijdfoifjdgoidjogijfgdjgojgod
