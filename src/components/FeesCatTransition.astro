@@ -99,73 +99,109 @@ import ClientCat from "./cats/ClientCat.astro";
 
     <text class="fc-caption" x="400" y="436" text-anchor="middle">Say cheese. We’ll do the rest.</text>
   </svg>
+  <div class="fees-cats-stage"></div>
+  <p class="fees-cats-caption" aria-hidden="true">Say cheese. We’ll do the rest.</p>
   <div class="fees-cats-flash"></div>
   <button class="fees-cats-skip" type="button">Skip</button>
 </div>
 
-<script is:inline>
-  (() => {
-    const DURATION = 5000;
-    const overlay = document.currentScript.previousElementSibling;
-    const skip = overlay.querySelector(".fees-cats-skip");
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const isFeesUrl = (url) => /\/fees\/(index\.html)?$/.test(url.pathname);
-    let target = null;
-    let timer = 0;
+<script>
+  // 3D first (three.js, downloaded only when needed); the 2D drawing above
+  // plays instead if the device has no WebGL or the 3D code fails to load.
+  const DURATION = 5000;
+  const overlay = document.querySelector<HTMLElement>(".fees-cats")!;
+  const skip = overlay.querySelector<HTMLButtonElement>(".fees-cats-skip")!;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const isFeesUrl = (url: URL) => /\/fees\/(index\.html)?$/.test(url.pathname);
+  const load3D = () => import("../scripts/fees-3d");
+  let target: string | null = null;
+  let timer = 0;
+  let stop3D: (() => void) | null = null;
 
-    const go = () => {
-      if (!target) return;
-      const href = target;
-      target = null;
-      window.clearTimeout(timer);
-      window.location.href = href;
-    };
+  const go = () => {
+    if (!target) return;
+    const href = target;
+    target = null;
+    window.clearTimeout(timer);
+    window.location.href = href;
+  };
 
-    // Back button can restore the page with the overlay still showing.
-    window.addEventListener("pageshow", (event) => {
-      if (!event.persisted) return;
-      overlay.hidden = true;
-      overlay.classList.remove("is-playing");
-      document.documentElement.classList.remove("fees-cats-open");
+  const play2D = () => {
+    overlay.classList.remove("is-3d");
+    overlay.classList.remove("is-playing");
+    void overlay.offsetWidth;
+    overlay.classList.add("is-playing");
+    timer = window.setTimeout(go, DURATION);
+  };
+
+  const play3D = async () => {
+    const module = await load3D();
+    if (!target) return;
+    if (!module.webglAvailable()) throw new Error("no webgl");
+    overlay.classList.add("is-3d");
+    const flash = overlay.querySelector<HTMLElement>(".fees-cats-flash")!;
+    const caption = overlay.querySelector<HTMLElement>(".fees-cats-caption")!;
+    caption.classList.remove("is-shown");
+    stop3D = module.playFees3D(overlay.querySelector<HTMLElement>(".fees-cats-stage")!, {
+      flash: () => flash.animate([{ opacity: 0.85 }, { opacity: 0 }], { duration: 380, easing: "ease-out" }),
+      caption: () => caption.classList.add("is-shown")
     });
+    timer = window.setTimeout(go, module.DURATION);
+  };
 
-    // Capture phase, so this runs before the aperture transition and stops it.
-    document.addEventListener(
-      "click",
-      (event) => {
-        const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
-        if (!link || reduceMotion.matches) return;
-        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        if (link.target && link.target !== "_self") return;
-        const url = new URL(link.href, window.location.href);
-        if (url.origin !== window.location.origin || !isFeesUrl(url)) return;
-        if (isFeesUrl(new URL(window.location.href))) return;
+  // Start downloading the 3D code as soon as someone points at a Fees link.
+  document.addEventListener(
+    "pointerover",
+    (event) => {
+      const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+      if (link && isFeesUrl(new URL((link as HTMLAnchorElement).href, window.location.href))) load3D().catch(() => {});
+    },
+    { passive: true }
+  );
 
-        event.preventDefault();
-        target = url.href;
+  window.addEventListener("pageshow", (event) => {
+    if (!event.persisted) return;
+    stop3D?.();
+    stop3D = null;
+    overlay.hidden = true;
+    overlay.classList.remove("is-playing", "is-3d");
+    document.documentElement.classList.remove("fees-cats-open");
+  });
 
-        const prefetch = document.createElement("link");
-        prefetch.rel = "prefetch";
-        prefetch.href = url.href;
-        document.head.append(prefetch);
+  // Capture phase, so this runs before the aperture transition and stops it.
+  document.addEventListener(
+    "click",
+    (event) => {
+      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null;
+      if (!link || reduceMotion.matches) return;
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (link.target && link.target !== "_self") return;
+      const url = new URL(link.href, window.location.href);
+      if (url.origin !== window.location.origin || !isFeesUrl(url)) return;
+      if (isFeesUrl(new URL(window.location.href))) return;
 
-        overlay.hidden = false;
-        document.documentElement.classList.add("fees-cats-open");
-        // Restart cleanly if it was played before on this page.
-        overlay.classList.remove("is-playing");
-        void overlay.offsetWidth;
-        overlay.classList.add("is-playing");
-        skip.focus({ preventScroll: true });
-        timer = window.setTimeout(go, DURATION);
-      },
-      true
-    );
+      event.preventDefault();
+      target = url.href;
 
-    overlay.addEventListener("click", go);
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && target) go();
-    });
-  })();
+      const prefetch = document.createElement("link");
+      prefetch.rel = "prefetch";
+      prefetch.href = url.href;
+      document.head.append(prefetch);
+
+      overlay.hidden = false;
+      document.documentElement.classList.add("fees-cats-open");
+      skip.focus({ preventScroll: true });
+      play3D().catch(() => {
+        if (target) play2D();
+      });
+    },
+    true
+  );
+
+  overlay.addEventListener("click", go);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && target) go();
+  });
 </script>
 
 <style is:global>
@@ -201,6 +237,43 @@ import ClientCat from "./cats/ClientCat.astro";
     width: min(96vw, 1100px, calc(96vh * 16 / 9));
     height: auto;
     overflow: visible;
+  }
+
+  /* 3D mode: the canvas fills the screen and the 2D drawing is hidden. */
+  .fees-cats-stage {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .fees-cats-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .fees-cats.is-3d .fees-cats-scene {
+    display: none;
+  }
+
+  .fees-cats-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: clamp(24px, 5vh, 56px);
+    margin: 0;
+    color: #0a2470;
+    font: 800 clamp(1.3rem, 3vw, 2.2rem)/1.1 system-ui, sans-serif;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+  }
+
+  .fees-cats.is-3d .fees-cats-caption.is-shown {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 300ms cubic-bezier(0.23, 1, 0.32, 1), transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
   }
 
   .fees-cats-flash {
