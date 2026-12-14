@@ -13,7 +13,8 @@ import type { GalleryImage } from "@lib/gallery-images";
 import EventFilmFeature from "@components/EventFilmFeature.astro";
 import { featuredEventFilm, sections, site } from "@lib/site";
 
-const photos = published(await getCollection("photography"));
+// Placeholder galleries (tagged "placeholder") show on the Photography page only, not on the home page.
+const photos = published(await getCollection("photography")).filter((photo) => !photo.data.tags.includes("placeholder"));
 const contentItems = published(await getCollection("content-work"));
 const allRankedPhotos = rankPhotographyForAll(photos);
 const homepageWorkItems = splitHidden(allRankedPhotos, 2);

@@ -3,7 +3,7 @@ import BaseLayout from "@layouts/BaseLayout.astro";
 import BookingProcess from "@components/BookingProcess.astro";
 import BookingPrompt from "@components/BookingPrompt.astro";
 import EventFilmFeature from "@components/EventFilmFeature.astro";
-import { featuredEventFilm, site } from "@lib/site";
+import { featuredEventFilm, moreEventFilms, site } from "@lib/site";
 ---
 
 <BaseLayout
@@ -27,6 +27,18 @@ import { featuredEventFilm, site } from "@lib/site";
         <h2>My role</h2>
         <p>I filmed the performance and edited the final cut, following the music and the interplay between the players rather than a fixed shot list. The film stays close to the performance, letting the playing carry the edit from the first note to the last.</p>
       </div>
+
+      {
+        moreEventFilms.map(({ role, ...film }, index) => (
+          <div class="video-work-more">
+            <EventFilmFeature {...film} id={`more-film-title-${index + 1}`} loading="lazy" />
+            <div class="video-film-context">
+              <h2>My role</h2>
+              <p>{role}</p>
+            </div>
+          </div>
+        ))
+      }
     </div>
   </section>
 
@@ -116,6 +128,10 @@ import { featuredEventFilm, site } from "@lib/site";
 
   .video-work-inner :global(.event-film-intro h2) {
     letter-spacing: -0.025em;
+  }
+
+  .video-work-more {
+    margin-top: clamp(72px, 9vw, 120px);
   }
 
   .video-film-context {

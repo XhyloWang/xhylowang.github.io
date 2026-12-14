@@ -28,6 +28,32 @@ export const featuredEventFilm = {
     "A music film of Jeremy Monteiro’s Soul Mates, built around the performance and the interplay between the musicians."
 } as const;
 
+// More films for the Videography page, shown under the featured film.
+// PLACEHOLDERS: replace each one when the project is ready. Add a YouTube
+// videoId to make the play button appear, and swap posterUrl for a still.
+export const moreEventFilms = [
+  {
+    videoId: "",
+    posterUrl: "/images/placeholders/film-large.webp",
+    linkedinUrl: "",
+    label: "Coming soon",
+    title: "Upcoming film",
+    titleLineTwo: "Project two.",
+    description: "Details of this film are coming soon.",
+    role: "A short note on what we filmed and edited for this project will go here."
+  },
+  {
+    videoId: "",
+    posterUrl: "/images/placeholders/film-large.webp",
+    linkedinUrl: "",
+    label: "Coming soon",
+    title: "Upcoming film",
+    titleLineTwo: "Project three.",
+    description: "Details of this film are coming soon.",
+    role: "A short note on what we filmed and edited for this project will go here."
+  }
+];
+
 export const pricing = {
   photography: {
     halfDay: 600,
@@ -46,6 +72,7 @@ export const pricing = {
 export const sections = {
   photography: true,
   videography: true,
+  fees: true,
   content: false, // Social media page is built and hidden until Xhylo has real posts.
   caseStudy: false, // Reserved toggle for a featured case study inside /content/.
   data: false
@@ -54,6 +81,7 @@ export const sections = {
 const allNavItems = [
   { id: "photography", href: "/photography/", label: "Photography" },
   { id: "videography", href: "/videography/", label: "Videography" },
+  { id: "fees", href: "/fees/", label: "Fees" },
   { id: "content", href: "/content/", label: "Social media" },
   { id: "data", href: "/data/", label: "Data" },
   { id: "contact", href: "/contact/", label: "Contact" }

@@ -10,6 +10,7 @@ export const GET: APIRoute = async ({ site }) => {
     "/",
     ...(sections.photography ? ["/photography/", ...photos.map(galleryUrl)] : []),
     ...(sections.videography ? ["/videography/"] : []),
+    ...(sections.fees ? ["/fees/"] : []),
     ...(sections.content ? ["/content/"] : []),
     ...(sections.data ? ["/data/", ...projects.map(projectUrl)] : []),
     "/contact/"
