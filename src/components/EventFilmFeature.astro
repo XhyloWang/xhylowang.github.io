@@ -204,8 +204,10 @@ const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&r
     transition: transform 500ms ease;
   }
 
-  .event-film-feature:hover .event-film-media img {
-    transform: scale(1.025);
+  @media (hover: hover) and (pointer: fine) {
+    .event-film-feature:hover .event-film-media img {
+      transform: scale(1.025);
+    }
   }
 
   .event-film-media iframe:not([data-loaded]) {
