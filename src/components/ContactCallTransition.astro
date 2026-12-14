@@ -2,7 +2,7 @@
 // Plays when a visitor clicks Contact in the top menu (only there): a split
 // screen with the Xhylo office on the left and the client's office on the
 // right. The client cat phones Xhylo and asks, in emoji, for a photographer
-// (camera), a time and duration (clock) and a price (money). The Xhylo cat
+// (camera), a date and time (calendar) and a quote (money, question mark). The Xhylo cat
 // answers with a thumbs up, and both cats cheer. About 5 seconds, then the
 // Contact page opens. Click, tap, Skip or Escape jumps straight there.
 // Visitors who prefer reduced motion skip it.
@@ -67,10 +67,11 @@ import ClientCat from "./cats/ClientCat.astro";
 
     <!-- speech bubbles -->
     <g class="ci-bubble ci-bubble-right">
-      <path class="ci-bubble-shape" d="M486 22 H654 a16 16 0 0 1 16 16 V82 a16 16 0 0 1 -16 16 H600 L584 114 L578 98 H486 a16 16 0 0 1 -16 -16 V38 a16 16 0 0 1 16 -16 Z" />
-      <text class="ci-emoji ci-emoji-1" x="516" y="75" text-anchor="middle">📷</text>
-      <text class="ci-emoji ci-emoji-2" x="570" y="75" text-anchor="middle">🕒</text>
-      <text class="ci-emoji ci-emoji-3" x="624" y="75" text-anchor="middle">💰</text>
+      <path class="ci-bubble-shape" d="M478 22 H706 a16 16 0 0 1 16 16 V82 a16 16 0 0 1 -16 16 H600 L584 114 L578 98 H478 a16 16 0 0 1 -16 -16 V38 a16 16 0 0 1 16 -16 Z" />
+      <text class="ci-emoji ci-emoji-1" x="513" y="75" text-anchor="middle">📷</text>
+      <text class="ci-emoji ci-emoji-2" x="566" y="75" text-anchor="middle">📅</text>
+      <text class="ci-emoji ci-emoji-3" x="619" y="75" text-anchor="middle">💰</text>
+      <text class="ci-emoji ci-emoji-5" x="672" y="75" text-anchor="middle">❓</text>
     </g>
     <g class="ci-bubble ci-bubble-left">
       <path class="ci-bubble-shape" d="M196 22 H264 a16 16 0 0 1 16 16 V82 a16 16 0 0 1 -16 16 H238 L224 114 L222 98 H196 a16 16 0 0 1 -16 -16 V38 a16 16 0 0 1 16 -16 Z" />
@@ -164,7 +165,8 @@ import ClientCat from "./cats/ClientCat.astro";
   .call-intro::before {
     position: absolute;
     inset: 0 auto 0 50%;
-    width: 8px;
+    /* Same thickness as the scene's divider (8 of its 800 units). */
+    width: calc(min(100vw, 100vh * 16 / 9) / 100);
     transform: translateX(-50%);
     background: #0a2470;
     content: "";
@@ -178,12 +180,6 @@ import ClientCat from "./cats/ClientCat.astro";
     position: relative;
     width: min(100vw, calc(100vh * 16 / 9));
     height: auto;
-  }
-
-  @media (orientation: portrait) {
-    .call-intro-scene {
-      width: 125vw;
-    }
   }
 
   .call-intro-fade {
@@ -263,10 +259,11 @@ import ClientCat from "./cats/ClientCat.astro";
   .call-intro.is-playing .ci-ring { animation-name: ci-ring; }
   .call-intro.is-playing .ci-bubble-right { animation-name: ci-bubble-right; transform-origin: 60% 100%; }
   .call-intro.is-playing .ci-bubble-left { animation-name: ci-bubble-left; transform-origin: 40% 100%; }
-  .call-intro.is-playing .ci-emoji-1 { animation-name: ci-pop; animation-delay: 2.1s; }
-  .call-intro.is-playing .ci-emoji-2 { animation-name: ci-pop; animation-delay: 2.5s; }
-  .call-intro.is-playing .ci-emoji-3 { animation-name: ci-pop; animation-delay: 2.9s; }
-  .call-intro.is-playing .ci-emoji-4 { animation-name: ci-pop; animation-delay: 3.55s; }
+  .call-intro.is-playing .ci-emoji-1 { animation-name: ci-pop; animation-delay: 2.05s; }
+  .call-intro.is-playing .ci-emoji-2 { animation-name: ci-pop; animation-delay: 2.4s; }
+  .call-intro.is-playing .ci-emoji-3 { animation-name: ci-pop; animation-delay: 2.75s; }
+  .call-intro.is-playing .ci-emoji-5 { animation-name: ci-pop; animation-delay: 3.2s; }
+  .call-intro.is-playing .ci-emoji-4 { animation-name: ci-pop; animation-delay: 3.6s; }
   .call-intro.is-playing .cat-eyes-open { animation-name: ci-hide-at-80; }
   .call-intro.is-playing .cat-eyes-happy { animation-name: ci-show-at-80; }
   .call-intro.is-playing .ci-bounce { animation-name: ci-bounce; transform-origin: 50% 100%; }
