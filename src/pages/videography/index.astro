@@ -82,7 +82,7 @@ import { featuredEventFilm, site } from "@lib/site";
     position: relative;
     isolation: isolate;
     width: 100%;
-    padding: clamp(66px, 8vw, 104px) max(var(--gutter), calc((100vw - var(--max)) / 2));
+    padding: calc(var(--band-fade) + 24px) max(var(--gutter), calc((100vw - var(--max)) / 2));
   }
 
   .video-work::before {
@@ -92,7 +92,15 @@ import { featuredEventFilm, site } from "@lib/site";
     z-index: -1;
     width: 100vw;
     transform: translateX(-50%);
-    background: var(--charcoal);
+    background:
+      radial-gradient(circle 420px at 15% 50%, rgba(0, 109, 235, 0.28), transparent 100%),
+      linear-gradient(
+        180deg,
+        rgba(10, 36, 112, 0) 0,
+        var(--navy) var(--band-fade),
+        var(--navy-deep) calc(100% - var(--band-fade)),
+        rgba(7, 26, 85, 0) 100%
+      );
     content: "";
   }
 

@@ -117,7 +117,7 @@ p {
   width: 100%;
   margin: 0 auto;
   padding: 22px max(var(--gutter), calc((100vw - var(--max)) / 2));
-  background: rgba(255, 255, 255, 0.84);
+  background: rgba(191, 224, 255, 0.78);
   -webkit-backdrop-filter: blur(18px) saturate(1.08);
   backdrop-filter: blur(18px) saturate(1.08);
 }
@@ -164,7 +164,7 @@ p {
 .site-footer-inner {
   width: min(var(--max), calc(100% - var(--gutter) * 2));
   margin: 0 auto;
-  padding: clamp(64px, 8vw, 108px) 0 clamp(34px, 5vw, 54px);
+  padding: calc(var(--footer-fade, 72px) + 24px) 0 clamp(34px, 5vw, 54px);
 }
 
 .site-footer-inner {
@@ -671,7 +671,8 @@ p {
 .home-event-film {
   width: 100%;
   max-width: none;
-  padding: clamp(72px, 8vw, 108px) max(var(--gutter), calc((100vw - var(--max)) / 2));
+  /* Extra room above and below so the navy fades in before the text. */
+  padding: calc(var(--band-fade) + 24px) max(var(--gutter), calc((100vw - var(--max)) / 2));
 }
 
 .home-page .home-event-film::before {
@@ -2745,42 +2746,73 @@ main h2[id] {
 
 /* ------------------------------------------------------------------
    Sky blue and navy theme, matching the Xhylo logo.
-   Sections alternate white and sky blue; the featured film and the
-   footer are navy. Soft blue light shapes give the hero some depth.
+   Every change of background colour fades gradually: each coloured band
+   fades in and out over --band-fade inside its own top and bottom
+   padding, so the text always sits on the full colour.
    ------------------------------------------------------------------ */
+:root {
+  --band-fade: clamp(96px, 10vw, 140px);
+  --navy: #0a2470;
+  --navy-deep: #071a55;
+}
+
 .home-hero::before {
   background:
     radial-gradient(circle at 88% 12%, rgba(0, 109, 235, 0.22), transparent 34%),
-    radial-gradient(circle at 6% 92%, rgba(0, 81, 216, 0.14), transparent 40%),
-    linear-gradient(165deg, #b5dbff 0%, #d4ebff 55%, #eef7ff 100%);
+    radial-gradient(circle 300px at 6% 58%, rgba(0, 81, 216, 0.12), transparent 100%),
+    linear-gradient(180deg, #b5dbff 0%, #d4ebff 55%, rgba(238, 247, 255, 0.6) 85%, rgba(255, 255, 255, 0) 100%);
 }
 
 .home-section::before {
-  background: #ffffff;
+  background: transparent;
 }
 
 .home-section:nth-of-type(even)::before {
-  background: linear-gradient(180deg, #d4ebff 0%, #e6f4ff 100%);
-}
-
-.home-contact::before,
-.home-contact:nth-of-type(even)::before {
-  background:
-    radial-gradient(circle at 50% 0%, rgba(0, 109, 235, 0.18), transparent 55%),
-    linear-gradient(180deg, #c4e2ff 0%, #9fceff 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(212, 235, 255, 0) 0,
+    #d4ebff var(--band-fade),
+    #e6f4ff calc(100% - var(--band-fade)),
+    rgba(230, 244, 255, 0) 100%
+  );
 }
 
 .home-page .home-event-film::before,
 .home-page .home-event-film:nth-of-type(even)::before {
   background:
-    radial-gradient(circle at 15% 0%, rgba(0, 109, 235, 0.35), transparent 45%),
-    linear-gradient(180deg, #0a2470 0%, #071a55 100%);
+    radial-gradient(circle 420px at 15% 50%, rgba(0, 109, 235, 0.28), transparent 100%),
+    linear-gradient(
+      180deg,
+      rgba(10, 36, 112, 0) 0,
+      var(--navy) var(--band-fade),
+      var(--navy-deep) calc(100% - var(--band-fade)),
+      rgba(7, 26, 85, 0) 100%
+    );
 }
 
-.site-footer {
-  border-top: 4px solid #006deb;
+.home-contact::before,
+.home-contact:nth-of-type(even)::before {
+  background:
+    radial-gradient(circle at 50% 30%, rgba(0, 109, 235, 0.16), transparent 55%),
+    linear-gradient(180deg, rgba(196, 226, 255, 0) 0, #c4e2ff var(--band-fade), #9fceff 100%);
 }
 
 .home-contact .eyebrow {
   color: #0a2470;
+}
+
+/* The footer fades in from whatever sits above it. */
+.site-footer {
+  --footer-from: rgba(10, 36, 112, 0);
+  --footer-fade: clamp(72px, 7vw, 100px);
+  background: linear-gradient(180deg, var(--footer-from) 0, var(--navy) var(--footer-fade));
+}
+
+body:has(.home-contact) .site-footer {
+  --footer-from: #9fceff;
+}
+
+.gallery-hero,
+.gallery-hero::before {
+  background: transparent;
 }
