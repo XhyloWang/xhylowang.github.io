@@ -225,7 +225,7 @@ Path: `/` Source: `src/pages/index.astro`
 
 **`home.hero.identity_3`** Third item in the identity list.
 
-> Social content creator
+> Social media coverage
 
 **`home.hero.lede`** Introductory paragraph under the identity list.
 
