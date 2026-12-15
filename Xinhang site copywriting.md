@@ -211,9 +211,9 @@ Path: `/` Source: `src/pages/index.astro`
 
 ### Hero
 
-**`home.hero.h1`** Main heading. "Xhylo." is wrapped in its own span and sits on a second line on desktop.
+**`home.hero.h1`** Main heading. "Xhylo!" is wrapped in its own span and sits on its own line. It is written in `src/pages/index.astro`, not taken from the site name.
 
-> Hi, I'm Xhylo.
+> Hi! We are Xhylo!
 
 **`home.hero.identity_1`** First item in the short identity list under the heading.
 
@@ -225,11 +225,11 @@ Path: `/` Source: `src/pages/index.astro`
 
 **`home.hero.identity_3`** Third item in the identity list.
 
-> Social content creator
+> Social media coverage
 
 **`home.hero.lede`** Introductory paragraph under the identity list.
 
-> I’m a photographer and videographer based in Singapore, covering corporate events, private celebrations, and social content shoots.
+> We’re a photographer and videographer agency based in Singapore, covering corporate events, private celebrations, and social content shoots and more!
 
 **`home.hero.primary_button`** Primary hero button that scrolls to the photography section.
 

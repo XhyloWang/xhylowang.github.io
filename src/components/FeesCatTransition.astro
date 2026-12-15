@@ -1,0 +1,443 @@
+---
+// A short story that plays when a visitor clicks a link to the Fees page:
+// the Xhylo cat photographs the client cat, prints the photo, hands it over,
+// the client cat pays on the card terminal, and both cats celebrate.
+// About 5 seconds, then the Fees page opens. Click, tap, Skip or Escape
+// jumps straight to the page. Visitors who prefer reduced motion skip it.
+import XhyloCat from "./cats/XhyloCat.astro";
+import ClientCat from "./cats/ClientCat.astro";
+---
+
+<div class="fees-cats" role="dialog" aria-modal="true" aria-label="Opening our fees" hidden>
+  <svg class="fees-cats-scene cat-art" viewBox="0 0 800 450" aria-hidden="true">
+    <defs>
+      <linearGradient id="fc-card" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#2f7bff" />
+        <stop offset="1" stop-color="#0a2470" />
+      </linearGradient>
+    </defs>
+
+    <ellipse class="fc-shadow" cx="230" cy="392" rx="92" ry="12" />
+    <ellipse class="fc-shadow" cx="570" cy="392" rx="92" ry="12" />
+
+    <!-- Xhylo cat (photographer), facing right -->
+    <g class="fc-enter-left">
+      <g class="fc-bounce">
+        <XhyloCat />
+
+        <!-- camera, raised to the eye -->
+        <g class="fc-camera">
+          <rect class="fc-camera-body" x="262" y="178" width="84" height="58" rx="10" />
+          <rect class="fc-camera-top" x="278" y="168" width="26" height="14" rx="4" />
+          <rect class="fc-camera-slot" x="276" y="234" width="56" height="5" rx="2.5" />
+          <circle class="fc-lens-ring" cx="312" cy="207" r="19" />
+          <circle class="fc-lens" cx="312" cy="207" r="12" />
+          <circle class="fc-glint" cx="307" cy="202" r="3.5" />
+          <circle class="fc-paw" cx="266" cy="232" r="13" />
+          <circle class="fc-paw" cx="342" cy="232" r="13" />
+          <g class="fc-burst">
+            <path class="fc-burst-ray" d="M291 150 L285 132 M302 148 L306 128 M314 154 L328 140 M282 158 L266 150" />
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- instant photo: slides out of the camera, then travels to the client -->
+    <g class="fc-photo">
+      <rect class="fc-photo-paper" x="284" y="236" width="44" height="52" rx="3" />
+      <rect class="fc-photo-pic" x="288" y="240" width="36" height="34" rx="2" />
+      <circle class="fc-client-fur" cx="306" cy="261" r="9" />
+      <path class="fc-client-fur" d="M298 256 L297 247 L304 253 Z M308 253 L315 247 L314 256 Z" />
+      <path class="fc-heart-shape" d="M306 283 c-2-3-6-1-4 2 l4 4 l4-4 c2-3-2-5-4-2z" />
+    </g>
+
+    <!-- card terminal; the card is drawn first so it slides in behind the slot -->
+    <g class="fc-terminal-wrap">
+      <g class="fc-card">
+        <rect x="378" y="232" width="44" height="64" rx="6" fill="url(#fc-card)" />
+        <rect class="fc-card-chip" x="386" y="244" width="12" height="9" rx="2" />
+        <rect class="fc-card-stripe" x="386" y="280" width="28" height="4" rx="2" />
+      </g>
+      <g class="fc-terminal">
+        <rect class="fc-terminal-body" x="366" y="270" width="68" height="108" rx="14" />
+        <rect class="fc-terminal-slot" x="374" y="266" width="52" height="8" rx="4" />
+        <rect class="fc-terminal-screen" x="377" y="284" width="46" height="30" rx="5" />
+        <text class="fc-terminal-text" x="400" y="304" text-anchor="middle">PAY</text>
+        <g class="fc-paid">
+          <rect class="fc-terminal-ok" x="377" y="284" width="46" height="30" rx="5" />
+          <path class="fc-check" d="M389 299 L397 307 L412 291" />
+        </g>
+        <g class="fc-keys">
+          <circle cx="386" cy="330" r="4" /><circle cx="400" cy="330" r="4" /><circle cx="414" cy="330" r="4" />
+          <circle cx="386" cy="344" r="4" /><circle cx="400" cy="344" r="4" /><circle cx="414" cy="344" r="4" />
+          <circle cx="386" cy="358" r="4" /><circle cx="400" cy="358" r="4" /><circle cx="414" cy="358" r="4" />
+        </g>
+      </g>
+    </g>
+
+    <!-- client cat, facing left -->
+    <g class="fc-enter-right">
+      <g class="fc-bounce fc-bounce-late">
+        <ClientCat />
+        <circle class="fc-paw" cx="514" cy="292" r="13" />
+      </g>
+    </g>
+
+    <!-- hearts above the client -->
+    <g class="fc-hearts">
+      <path class="fc-heart fc-heart-1" d="M548 140 c-6-9-20-4-14 8 l14 13 l14-13 c6-12-8-17-14-8z" />
+      <path class="fc-heart fc-heart-2" d="M578 118 c-5-7-16-3-11 6 l11 10 l11-10 c5-9-6-13-11-6z" />
+      <path class="fc-heart fc-heart-3" d="M604 142 c-4-6-13-3-9 5 l9 8 l9-8 c4-8-5-11-9-5z" />
+    </g>
+
+    <!-- sparkles when the payment goes through -->
+    <g class="fc-sparkles">
+      <path d="M400 222 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z" />
+      <path d="M150 150 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3z" />
+      <path d="M660 160 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3z" />
+    </g>
+
+    <text class="fc-caption" x="400" y="436" text-anchor="middle">Say cheese. We’ll do the rest.</text>
+  </svg>
+  <div class="fees-cats-flash"></div>
+  <button class="fees-cats-skip" type="button">Skip</button>
+</div>
+
+<script is:inline>
+  (() => {
+    const DURATION = 5000;
+    const overlay = document.currentScript.previousElementSibling;
+    const skip = overlay.querySelector(".fees-cats-skip");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const isFeesUrl = (url) => /\/fees\/(index\.html)?$/.test(url.pathname);
+    let target = null;
+    let timer = 0;
+
+    const go = () => {
+      if (!target) return;
+      const href = target;
+      target = null;
+      window.clearTimeout(timer);
+      window.location.href = href;
+    };
+
+    // Back button can restore the page with the overlay still showing.
+    window.addEventListener("pageshow", (event) => {
+      if (!event.persisted) return;
+      overlay.hidden = true;
+      overlay.classList.remove("is-playing");
+      document.documentElement.classList.remove("fees-cats-open");
+    });
+
+    // Capture phase, so this runs before the aperture transition and stops it.
+    document.addEventListener(
+      "click",
+      (event) => {
+        const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+        if (!link || reduceMotion.matches) return;
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (link.target && link.target !== "_self") return;
+        const url = new URL(link.href, window.location.href);
+        if (url.origin !== window.location.origin || !isFeesUrl(url)) return;
+        if (isFeesUrl(new URL(window.location.href))) return;
+
+        event.preventDefault();
+        target = url.href;
+
+        const prefetch = document.createElement("link");
+        prefetch.rel = "prefetch";
+        prefetch.href = url.href;
+        document.head.append(prefetch);
+
+        overlay.hidden = false;
+        document.documentElement.classList.add("fees-cats-open");
+        // Restart cleanly if it was played before on this page.
+        overlay.classList.remove("is-playing");
+        void overlay.offsetWidth;
+        overlay.classList.add("is-playing");
+        skip.focus({ preventScroll: true });
+        timer = window.setTimeout(go, DURATION);
+      },
+      true
+    );
+
+    overlay.addEventListener("click", go);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && target) go();
+    });
+  })();
+</script>
+
+<style is:global>
+  html.fees-cats-open {
+    overflow: hidden;
+  }
+
+  .fees-cats {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(180deg, #bfe0ff 0%, #dff0ff 55%, #ffffff 100%);
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  /* Tall phone screens: zoom in so the cats fill the width (the empty
+     margins at the scene's sides are cropped). */
+  @media (orientation: portrait) {
+    .fees-cats-scene {
+      width: 135vw;
+      max-width: none;
+    }
+  }
+
+  .fees-cats[hidden] {
+    display: none;
+  }
+
+  .fees-cats-scene {
+    width: min(96vw, 1100px, calc(96vh * 16 / 9));
+    height: auto;
+    overflow: visible;
+  }
+
+  .fees-cats-flash {
+    position: absolute;
+    inset: 0;
+    background: #ffffff;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .fees-cats-skip {
+    position: absolute;
+    right: clamp(16px, 3vw, 32px);
+    bottom: clamp(16px, 3vw, 32px);
+    border: 1px solid rgba(10, 36, 112, 0.25);
+    border-radius: 999px;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.8);
+    color: #0a2470;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .fees-cats-skip:focus-visible {
+    outline: 3px solid #0051d8;
+    outline-offset: 3px;
+  }
+
+  /* Colours and strokes */
+  .fees-cats .fc-shadow { fill: rgba(10, 36, 112, 0.12); }
+  .fees-cats .fc-client-fur { fill: #f6a85c; }
+  .fees-cats .fc-glint { fill: #ffffff; }
+  .fees-cats .fc-paw { fill: #ffffff; stroke: rgba(11, 26, 58, 0.18); stroke-width: 2; }
+  .fees-cats .fc-camera-body { fill: #1b2547; }
+  .fees-cats .fc-camera-top { fill: #2c3a6b; }
+  .fees-cats .fc-camera-slot { fill: #0b1229; }
+  .fees-cats .fc-lens-ring { fill: #2c3a6b; stroke: #8fb4ff; stroke-width: 3; }
+  .fees-cats .fc-lens { fill: #4d8bff; }
+  .fees-cats .fc-burst-ray { fill: none; stroke: #ffc93c; stroke-width: 5; stroke-linecap: round; }
+  .fees-cats .fc-photo-paper { fill: #ffffff; stroke: rgba(11, 26, 58, 0.15); stroke-width: 1.5; }
+  .fees-cats .fc-photo-pic { fill: #bfe0ff; }
+  .fees-cats .fc-heart-shape,
+  .fees-cats .fc-heart { fill: #ff5c8a; }
+  .fees-cats .fc-card-chip { fill: #ffd76a; }
+  .fees-cats .fc-card-stripe { fill: rgba(255, 255, 255, 0.6); }
+  .fees-cats .fc-terminal-body { fill: #24304f; }
+  .fees-cats .fc-terminal-slot { fill: #0b1229; }
+  .fees-cats .fc-terminal-screen { fill: #cfe4ff; }
+  .fees-cats .fc-terminal-text { fill: #0a2470; font: 800 12px/1 system-ui, sans-serif; letter-spacing: 0.1em; }
+  .fees-cats .fc-terminal-ok { fill: #2ecc71; }
+  .fees-cats .fc-check { fill: none; stroke: #ffffff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .fees-cats .fc-keys circle { fill: #5a6a95; }
+  .fees-cats .fc-sparkles path { fill: #ffc93c; }
+  .fees-cats .fc-caption { fill: #0a2470; font: 800 26px/1 system-ui, sans-serif; letter-spacing: -0.01em; }
+
+  /* Every moving part rotates or scales around its own centre. */
+  .fees-cats svg g,
+  .fees-cats svg path,
+  .fees-cats svg text {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* Resting state before and after the story: hidden props. */
+  .fees-cats .fc-burst,
+  .fees-cats .fc-photo,
+  .fees-cats .fc-terminal-wrap,
+  .fees-cats .fc-card,
+  .fees-cats .fc-paid,
+  .fees-cats .fc-heart,
+  .fees-cats .fc-sparkles,
+  .fees-cats .fc-caption {
+    opacity: 0;
+  }
+
+  /* The 5-second timeline. Each animation runs the full 5s and its
+     keyframe percentages place the beat on the shared clock (1% = 50ms). */
+  .fees-cats.is-playing * {
+    animation-duration: 5s;
+    animation-fill-mode: both;
+    animation-timing-function: linear;
+  }
+
+  .fees-cats.is-playing .fc-enter-left { animation-name: fc-enter-left; }
+  .fees-cats.is-playing .fc-enter-right { animation-name: fc-enter-right; }
+  .fees-cats.is-playing .fc-camera { animation-name: fc-camera; transform-origin: 30% 100%; }
+  .fees-cats.is-playing .fc-burst { animation-name: fc-burst; }
+  .fees-cats.is-playing ~ .fees-cats-flash,
+  .fees-cats.is-playing .fees-cats-flash { animation-name: fc-flash; }
+  .fees-cats.is-playing .fc-photo { animation-name: fc-photo; transform-origin: 50% 0; }
+  .fees-cats.is-playing .fc-heart { animation-name: fc-heart; }
+  .fees-cats.is-playing .fc-heart-2 { animation-delay: 160ms; }
+  .fees-cats.is-playing .fc-heart-3 { animation-delay: 320ms; }
+  .fees-cats.is-playing .fc-terminal-wrap { animation-name: fc-terminal; }
+  .fees-cats.is-playing .fc-card { animation-name: fc-card; }
+  .fees-cats.is-playing .fc-paid { animation-name: fc-show-at-80; }
+  .fees-cats.is-playing .fc-terminal { animation-name: fc-terminal-beep; }
+  .fees-cats.is-playing .cat-eyes-open { animation-name: fc-hide-at-80; }
+  .fees-cats.is-playing .cat-eyes-happy { animation-name: fc-show-at-80; }
+  .fees-cats.is-playing .fc-bounce { animation-name: fc-bounce; transform-origin: 50% 100%; }
+  .fees-cats.is-playing .fc-bounce-late { animation-delay: 90ms; }
+  .fees-cats.is-playing .fc-sparkles { animation-name: fc-sparkles; }
+  .fees-cats.is-playing .fc-caption { animation-name: fc-caption; }
+  .fees-cats.is-playing .fees-cats-scene { animation-name: fc-scene; }
+  .fees-cats.is-playing .cat-tail-left,
+  .fees-cats.is-playing .cat-tail-right {
+    animation: fc-tail 900ms ease-in-out infinite alternate;
+    transform-origin: 0% 100%;
+  }
+  .fees-cats.is-playing .cat-tail-right { transform-origin: 100% 100%; animation-direction: alternate-reverse; }
+
+  @keyframes fc-scene {
+    0% { opacity: 0; }
+    5% { opacity: 1; }
+    93% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  @keyframes fc-enter-left {
+    0% { transform: translateX(-180px); opacity: 0; animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+    12% { transform: translateX(0); opacity: 1; }
+    100% { transform: translateX(0); opacity: 1; }
+  }
+
+  @keyframes fc-enter-right {
+    0% { transform: translateX(180px); opacity: 0; animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+    12% { transform: translateX(0); opacity: 1; }
+    100% { transform: translateX(0); opacity: 1; }
+  }
+
+  /* Camera comes up to the eye, kicks on the shutter, then lowers a little. */
+  @keyframes fc-camera {
+    0%, 8% { transform: translateY(70px) rotate(8deg); animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+    18% { transform: translateY(0) rotate(0deg); }
+    21% { transform: translateY(0) rotate(0deg); animation-timing-function: ease-out; }
+    23% { transform: translateY(3px) rotate(-3deg); animation-timing-function: ease-out; }
+    26% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(0) rotate(0deg); }
+  }
+
+  @keyframes fc-burst {
+    0%, 21% { opacity: 0; transform: scale(0.5); }
+    23% { opacity: 1; transform: scale(1.1); }
+    29% { opacity: 0; transform: scale(1.3); }
+    100% { opacity: 0; }
+  }
+
+  @keyframes fc-flash {
+    0%, 21% { opacity: 0; }
+    22.5% { opacity: 0.85; }
+    30% { opacity: 0; }
+    100% { opacity: 0; }
+  }
+
+  /* Print slides out of the camera, then arcs over to the client's paw. */
+  @keyframes fc-photo {
+    0%, 26% { opacity: 0; transform: translate(0, -20px) scaleY(0.3); }
+    28% { opacity: 1; transform: translate(0, -14px) scaleY(0.5); animation-timing-function: ease-out; }
+    36% { opacity: 1; transform: translate(0, 8px) scaleY(1); animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); }
+    50% { opacity: 1; transform: translate(196px, 0) rotate(-10deg); }
+    52% { opacity: 1; transform: translate(198px, 4px) rotate(-8deg); }
+    100% { opacity: 1; transform: translate(198px, 4px) rotate(-8deg); }
+  }
+
+  @keyframes fc-show-at-52 {
+    0%, 51% { opacity: 0; }
+    54%, 100% { opacity: 1; }
+  }
+
+  @keyframes fc-hide-at-52 {
+    0%, 51% { opacity: 1; }
+    54%, 100% { opacity: 0; }
+  }
+
+  @keyframes fc-heart {
+    0%, 53% { opacity: 0; transform: translateY(14px) scale(0.4); }
+    58% { opacity: 1; transform: translateY(0) scale(1.1); }
+    62% { transform: translateY(-6px) scale(1); }
+    84% { opacity: 1; transform: translateY(-44px) scale(1); }
+    92%, 100% { opacity: 0; transform: translateY(-60px) scale(0.9); }
+  }
+
+  @keyframes fc-terminal {
+    0%, 56% { opacity: 0; transform: translateY(16px) scale(0.92); animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+    62%, 100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Card appears in the client's paw and is pushed down into the slot. */
+  @keyframes fc-card {
+    0%, 62% { opacity: 0; transform: translate(112px, 20px) rotate(-24deg); }
+    64% { opacity: 1; transform: translate(112px, 20px) rotate(-24deg); animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); }
+    72% { opacity: 1; transform: translate(0, -6px) rotate(0deg); animation-timing-function: ease-in-out; }
+    78% { opacity: 1; transform: translate(0, 44px) rotate(0deg); }
+    100% { opacity: 1; transform: translate(0, 44px) rotate(0deg); }
+  }
+
+  @keyframes fc-terminal-beep {
+    0%, 79% { transform: scale(1); }
+    81% { transform: scale(1.06); }
+    84%, 100% { transform: scale(1); }
+  }
+
+  @keyframes fc-show-at-80 {
+    0%, 79% { opacity: 0; }
+    81%, 100% { opacity: 1; }
+  }
+
+  @keyframes fc-hide-at-80 {
+    0%, 79% { opacity: 1; }
+    81%, 100% { opacity: 0; }
+  }
+
+  /* Both cats hop for joy once the payment goes through. */
+  @keyframes fc-bounce {
+    0%, 80% { transform: translateY(0) scale(1, 1); }
+    82% { transform: translateY(0) scale(1.04, 0.94); animation-timing-function: ease-out; }
+    86% { transform: translateY(-22px) scale(0.98, 1.03); animation-timing-function: ease-in; }
+    89% { transform: translateY(0) scale(1.03, 0.96); animation-timing-function: ease-out; }
+    92% { transform: translateY(-10px) scale(1, 1); animation-timing-function: ease-in; }
+    95%, 100% { transform: translateY(0) scale(1, 1); }
+  }
+
+  @keyframes fc-sparkles {
+    0%, 80% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+    84% { opacity: 1; transform: scale(1.1) rotate(20deg); }
+    96% { opacity: 1; transform: scale(1) rotate(45deg); }
+    100% { opacity: 0; }
+  }
+
+  @keyframes fc-caption {
+    0%, 82% { opacity: 0; transform: translateY(10px); animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+    87%, 100% { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fc-tail {
+    from { transform: rotate(-6deg); }
+    to { transform: rotate(8deg); }
+  }
+</style>

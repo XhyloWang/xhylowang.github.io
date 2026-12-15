@@ -1,0 +1,50 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import WhatToExpectSection from "@components/WhatToExpectSection.astro";
+import BookingProcess from "@components/BookingProcess.astro";
+import { getBriefUrl } from "@lib/enquiries";
+import { pricing, site } from "@lib/site";
+
+// Prices come from `pricing` in src/lib/site.ts, so they only need changing there.
+const money = (amount: number) => `$${amount.toLocaleString("en-SG")}`;
+
+const photographyRows = [
+  { label: "Half-day coverage", value: `From ${money(pricing.photography.halfDay)}.` },
+  { label: "Full-day coverage", value: `From ${money(pricing.photography.fullDay)}.` },
+  { label: "Turnaround", value: "Event galleries are delivered within 3–5 business days. Faster delivery may be available by arrangement." }
+];
+
+const videographyRows = [
+  { label: "Event video", value: "Quoted per project, based on the coverage hours, video length, and filming format." },
+  { label: "Turnaround", value: "Event video is delivered within 3–5 business days. Faster delivery may be available by arrangement." }
+];
+
+const socialRows = [
+  { label: "Single pieces", value: `From ${money(pricing.content.single)}.` },
+  { label: "Campaign packages", value: `From ${money(pricing.content.campaign)} for multiple pieces for a launch or promotion.` },
+  { label: "Ongoing partnerships", value: `From ${money(pricing.content.retainer)} per month.` }
+];
+---
+
+<BaseLayout
+  title={`Fees | ${site.name}`}
+  description={`Photography, videography, and social media coverage fees from ${site.name} in Singapore.`}
+  active="fees"
+>
+  <section class="page-hero" aria-labelledby="fees-title">
+    <h1 id="fees-title">Fees and packages</h1>
+    <p>Starting prices for our photography, videography, and social media coverage. Every quote is confirmed with you before booking.</p>
+  </section>
+
+  <WhatToExpectSection id="fees-photography" eyebrow="Photography" heading="Event photography" rows={photographyRows} />
+  <WhatToExpectSection id="fees-videography" eyebrow="Videography" heading="Event videography" rows={videographyRows} />
+  <WhatToExpectSection id="fees-social" eyebrow="Social media" heading="Social media coverage" rows={socialRows} />
+
+  <BookingProcess />
+
+  <section class="page-cta" aria-labelledby="fees-contact-title">
+    <h2 id="fees-contact-title">Need a quote for your event?</h2>
+    <p>Tell us your date, venue, and the coverage you need, and we’ll put together a quote.</p>
+    <a class="button button-dark" href={getBriefUrl()}>Get a quote</a>
+  </section>
+</BaseLayout>

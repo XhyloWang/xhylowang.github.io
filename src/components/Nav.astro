@@ -2,15 +2,22 @@
 import { navItems } from "@lib/site";
 
 interface Props {
-  active?: "home" | "photography" | "videography" | "content" | "data" | "contact";
+  active?: "home" | "photography" | "videography" | "fees" | "content" | "data" | "contact";
 }
 
 const { active = "home" } = Astro.props;
 ---
 
 <header class="site-header" aria-label="Site header">
-  <a class="brand" href="/" aria-label="Home">
-    <img src="/images/xhyl-logo.png" alt="XHYL" width="568" height="96" />
+  <a class="brand" href="/" aria-label="Xhylo home">
+    <span class="brand-mark">
+      <img class="brand-letters" src="/images/xhyl-logo-letters.png" alt="" width="463" height="96" />
+      <span class="brand-o" aria-hidden="true">
+        <span class="brand-o-shape">
+          <img class="brand-o-spin" src="/images/xhyl-logo-aperture.png" alt="" width="96" height="96" />
+        </span>
+      </span>
+    </span>
   </a>
   <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
     <span class="nav-toggle-label">Menu</span>
@@ -32,6 +39,42 @@ const { active = "home" } = Astro.props;
 <button class="nav-backdrop" type="button" aria-label="Close navigation menu" tabindex="-1" hidden></button>
 
 <script>
+  // Logo hover: the aperture "O" spins, easing slow to fast to slow, and
+  // keeps going while the pointer stays on the logo. A spin that is under
+  // way always finishes, so the O never snaps back mid-turn.
+  const brand = document.querySelector<HTMLAnchorElement>(".brand");
+  const aperture = brand?.querySelector<HTMLElement>(".brand-o-spin");
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let brandHovered = false;
+  let spinning: Animation | null = null;
+
+  function spinAperture() {
+    if (!aperture || spinning || !brandHovered) return;
+    spinning = aperture.animate([{ transform: "rotate(0deg)" }, { transform: "rotate(720deg)" }], {
+      duration: 1400,
+      easing: "cubic-bezier(0.77, 0, 0.175, 1)"
+    });
+    spinning.finished
+      .then(() => {
+        spinning = null;
+        spinAperture();
+      })
+      .catch(() => {
+        spinning = null;
+      });
+  }
+
+  brand?.addEventListener("pointerenter", () => {
+    if (!canHover.matches || reduceMotion.matches || typeof Element.prototype.animate !== "function") return;
+    brandHovered = true;
+    spinAperture();
+  });
+
+  brand?.addEventListener("pointerleave", () => {
+    brandHovered = false;
+  });
+
   const navToggle = document.querySelector(".nav-toggle");
   const primaryNavigation = document.querySelector("#primary-navigation");
 

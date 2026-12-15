@@ -1,0 +1,412 @@
+---
+// Plays when a visitor clicks a link to the Videography page: a clapper
+// board (scribbles only, no real details) claps shut, the Xhylo cat pops
+// up and waves, then ducks behind a video camera (red recording light
+// blinking) and pushes it toward the viewer, under an overhead boom mic.
+// About 5 seconds, then the Videography page opens. Click, tap, Skip or
+// Escape jumps straight there. Visitors who prefer reduced motion skip it.
+import XhyloCat from "./cats/XhyloCat.astro";
+---
+
+<div class="video-intro" role="dialog" aria-modal="true" aria-label="Opening videography" hidden>
+  <svg class="video-intro-scene cat-art" viewBox="0 0 800 450" aria-hidden="true">
+    <defs>
+      <pattern id="vi-stripes" width="40" height="28" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)">
+        <rect width="40" height="28" fill="#0b1229" />
+        <rect width="20" height="28" fill="#ffffff" />
+      </pattern>
+      <radialGradient id="vi-glass" cx="0.38" cy="0.35" r="0.75">
+        <stop offset="0" stop-color="#8fb4ff" />
+        <stop offset="0.45" stop-color="#2f6fe0" />
+        <stop offset="1" stop-color="#0a1440" />
+      </radialGradient>
+      <radialGradient id="vi-red" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#ff6b6b" stop-opacity="0.9" />
+        <stop offset="1" stop-color="#ff2d2d" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="vi-spot" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#3d7bea" stop-opacity="0.45" />
+        <stop offset="1" stop-color="#3d7bea" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+
+    <ellipse cx="400" cy="250" rx="380" ry="230" fill="url(#vi-spot)" />
+
+    <!-- Boom pole held overhead, shotgun mic hanging from its tip and angled
+         down toward the subject. The camera covers it as it comes close. -->
+    <g class="vi-boom">
+      <g class="vi-boom-sway">
+        <path class="vi-pole" d="M900 34 L462 58" />
+        <rect class="vi-mount" x="436" y="46" width="30" height="24" rx="6" />
+        <g class="vi-mic-tilt">
+          <rect class="vi-mic" x="441" y="66" width="20" height="88" rx="10" />
+          <path class="vi-mic-grille" d="M445 92 h12 M445 102 h12 M445 112 h12 M445 122 h12 M445 132 h12" />
+          <rect class="vi-mic-cap" x="442" y="140" width="18" height="16" rx="8" />
+        </g>
+      </g>
+    </g>
+
+    <!-- Video camera facing the viewer -->
+    <g class="vi-camera">
+      <g class="vi-camera-roll">
+        <!-- the Xhylo cat behind the camera, pushing it -->
+        <g class="vi-pusher">
+          <g class="vi-place" transform="translate(400 92) scale(0.75) translate(-231 -214)">
+            <XhyloCat />
+          </g>
+        </g>
+        <rect class="vi-handle" x="338" y="118" width="124" height="16" rx="8" />
+        <rect class="vi-handle" x="350" y="126" width="12" height="38" rx="4" />
+        <rect class="vi-handle" x="438" y="126" width="12" height="38" rx="4" />
+        <rect class="vi-viewfinder" x="262" y="176" width="40" height="70" rx="8" />
+        <rect class="vi-body" x="296" y="156" width="208" height="140" rx="22" />
+        <rect class="vi-body-shade" x="296" y="262" width="208" height="34" rx="16" />
+        <circle class="vi-lens-hood" cx="400" cy="226" r="70" />
+        <circle class="vi-lens-ring" cx="400" cy="226" r="56" />
+        <circle cx="400" cy="226" r="42" fill="url(#vi-glass)" />
+        <circle class="vi-iris" cx="400" cy="226" r="16" />
+        <ellipse class="vi-glint" cx="384" cy="208" rx="11" ry="7" transform="rotate(-30 384 208)" />
+        <circle class="vi-glint-dot" cx="416" cy="244" r="4" />
+        <g class="vi-rec">
+          <circle cx="326" cy="180" r="22" fill="url(#vi-red)" />
+          <circle class="vi-rec-dot" cx="326" cy="180" r="8" />
+        </g>
+        <g class="vi-pusher">
+          <circle class="cat-paw" cx="298" cy="270" r="14" />
+          <circle class="cat-paw" cx="502" cy="270" r="14" />
+        </g>
+      </g>
+    </g>
+
+    <!-- the Xhylo cat pops up from the bottom left and waves -->
+    <g class="vi-waver">
+      <g class="vi-place" transform="translate(170 452) scale(1.25) translate(-230 -330)">
+        <XhyloCat />
+        <g class="vi-wave-arm">
+          <path class="vi-arm" d="M274 268 Q300 236 308 200" />
+          <circle class="cat-paw" cx="308" cy="194" r="14" />
+        </g>
+      </g>
+    </g>
+
+    <!-- Clapper board: scribbles only, no real details -->
+    <g class="vi-clapper">
+      <rect class="vi-slate" x="250" y="196" width="300" height="190" rx="10" />
+      <path class="vi-slate-rule" d="M266 252 H534 M266 304 H534 M400 252 V304" />
+      <path class="vi-scribble" d="M276 226 q12 -14 24 0 t24 0 t24 0 t24 0 t24 0 M428 230 q10 -12 20 0 t20 0 t20 0" />
+      <path class="vi-scribble" d="M280 280 q9 -12 18 0 t18 0 t18 0 t18 0 M418 282 q10 -14 20 0 t20 0 t20 0 t20 0" />
+      <path class="vi-scribble" d="M282 340 q14 -16 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0" />
+      <rect x="250" y="168" width="300" height="28" rx="4" fill="url(#vi-stripes)" />
+      <g class="vi-clap-stick">
+        <rect x="250" y="138" width="300" height="28" rx="4" fill="url(#vi-stripes)" />
+      </g>
+      <circle class="vi-hinge" cx="258" cy="167" r="6" />
+    </g>
+
+    <!-- small "clap" lines -->
+    <g class="vi-clap-lines">
+      <path d="M232 128 L212 112 M226 150 L200 150 M240 108 L232 86" />
+      <path d="M568 128 L588 112 M574 150 L600 150 M560 108 L568 86" />
+    </g>
+    <text class="vi-caption" x="400" y="436" text-anchor="middle">Your moments, in motion.</text>
+  </svg>
+  <div class="video-intro-fade"></div>
+  <button class="video-intro-skip" type="button">Skip</button>
+</div>
+
+<script is:inline>
+  (() => {
+    const DURATION = 5000;
+    const overlay = document.currentScript.previousElementSibling;
+    const skip = overlay.querySelector(".video-intro-skip");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const isVideoUrl = (url) => /\/videography\/(index\.html)?$/.test(url.pathname);
+    let target = null;
+    let timer = 0;
+
+    const go = () => {
+      if (!target) return;
+      const href = target;
+      target = null;
+      window.clearTimeout(timer);
+      window.location.href = href;
+    };
+
+    window.addEventListener("pageshow", (event) => {
+      if (!event.persisted) return;
+      overlay.hidden = true;
+      overlay.classList.remove("is-playing");
+      document.documentElement.classList.remove("video-intro-open");
+    });
+
+    // Capture phase, so this runs before the aperture transition and stops it.
+    document.addEventListener(
+      "click",
+      (event) => {
+        const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+        if (!link || reduceMotion.matches) return;
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (link.target && link.target !== "_self") return;
+        const url = new URL(link.href, window.location.href);
+        if (url.origin !== window.location.origin || !isVideoUrl(url) || url.hash) return;
+        if (isVideoUrl(new URL(window.location.href))) return;
+
+        event.preventDefault();
+        target = url.href;
+
+        const prefetch = document.createElement("link");
+        prefetch.rel = "prefetch";
+        prefetch.href = url.href;
+        document.head.append(prefetch);
+
+        overlay.hidden = false;
+        document.documentElement.classList.add("video-intro-open");
+        overlay.classList.remove("is-playing");
+        void overlay.offsetWidth;
+        overlay.classList.add("is-playing");
+        skip.focus({ preventScroll: true });
+        timer = window.setTimeout(go, DURATION);
+      },
+      true
+    );
+
+    overlay.addEventListener("click", go);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && target) go();
+    });
+  })();
+</script>
+
+<style is:global>
+  html.video-intro-open {
+    overflow: hidden;
+  }
+
+  .video-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 40%, #0d2f8f 0%, #071a55 55%, #040f36 100%);
+    cursor: pointer;
+  }
+
+  .video-intro[hidden] {
+    display: none;
+  }
+
+  .video-intro-scene {
+    width: min(96vw, 1100px, calc(96vh * 16 / 9));
+    height: auto;
+    overflow: visible;
+  }
+
+  /* Phones in portrait: the scene is wider than the screen, so centre it
+     exactly (grid centring lets an oversized child spill to the right). */
+  @media (orientation: portrait) {
+    .video-intro-scene {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 130vw;
+      max-width: none;
+      translate: -50% -50%;
+    }
+  }
+
+  /* Fades to the Videography page's sky colour just before it opens. */
+  .video-intro-fade {
+    position: absolute;
+    inset: 0;
+    background: #bfe0ff;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .video-intro-skip {
+    position: absolute;
+    right: clamp(16px, 3vw, 32px);
+    bottom: clamp(16px, 3vw, 32px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .video-intro-skip:focus-visible {
+    outline: 3px solid #8fb4ff;
+    outline-offset: 3px;
+  }
+
+  .video-intro .vi-pole { fill: none; stroke: #5a6a95; stroke-width: 7; stroke-linecap: round; }
+  .video-intro .vi-mount { fill: #2c3a6b; }
+  .video-intro .vi-mic { fill: #8d97b5; }
+  .video-intro .vi-mic-grille { fill: none; stroke: #5a6a95; stroke-width: 2; }
+  .video-intro .vi-mic-cap { fill: #3a4670; }
+  .video-intro .vi-handle { fill: #2c3a6b; }
+  .video-intro .vi-viewfinder { fill: #1b2547; }
+  .video-intro .vi-body { fill: #24304f; stroke: #3a4a7a; stroke-width: 2; }
+  .video-intro .vi-body-shade { fill: rgba(0, 0, 0, 0.18); }
+  .video-intro .vi-lens-hood { fill: #11182f; }
+  .video-intro .vi-lens-ring { fill: #1b2547; stroke: #5a6a95; stroke-width: 4; }
+  .video-intro .vi-iris { fill: #050a1f; opacity: 0.85; }
+  .video-intro .vi-glint { fill: #ffffff; opacity: 0.75; }
+  .video-intro .vi-glint-dot { fill: #ffffff; opacity: 0.5; }
+  .video-intro .vi-rec-dot { fill: #ff2d2d; }
+  .video-intro .vi-slate { fill: #1b2547; stroke: #0b1229; stroke-width: 3; }
+  .video-intro .vi-slate-rule { fill: none; stroke: rgba(255, 255, 255, 0.55); stroke-width: 2.5; }
+  .video-intro .vi-scribble { fill: none; stroke: rgba(255, 255, 255, 0.85); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .video-intro .vi-hinge { fill: #8d97b5; }
+  .video-intro .vi-clap-lines path { fill: none; stroke: #ffc93c; stroke-width: 5; stroke-linecap: round; }
+
+  .video-intro svg g {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* Fixed tilt of the mic, pivoting on its mount (not on its own centre). */
+  .video-intro svg .vi-mic-tilt {
+    transform: rotate(18deg);
+    transform-box: view-box;
+    transform-origin: 451px 66px;
+  }
+
+  /* Placement transforms on the cats use the plain SVG origin. */
+  .video-intro svg .vi-place {
+    transform-box: view-box;
+    transform-origin: 0 0;
+  }
+
+  .video-intro .vi-arm { fill: none; stroke: #3d7bea; stroke-width: 22; stroke-linecap: round; }
+  .video-intro .vi-caption { fill: #ffffff; font: 800 26px/1 system-ui, sans-serif; letter-spacing: -0.01em; }
+
+  .video-intro .vi-camera,
+  .video-intro .vi-boom,
+  .video-intro .vi-waver,
+  .video-intro .vi-pusher,
+  .video-intro .vi-caption,
+  .video-intro .vi-clap-lines {
+    opacity: 0;
+  }
+
+  /* The 5-second timeline (1% = 50ms). */
+  .video-intro.is-playing * {
+    animation-duration: 5s;
+    animation-fill-mode: both;
+    animation-timing-function: linear;
+  }
+
+  .video-intro.is-playing .video-intro-scene { animation-name: vi-scene; }
+  .video-intro.is-playing .vi-clapper { animation-name: vi-clapper; }
+  .video-intro.is-playing .vi-clap-stick { animation-name: vi-clap; transform-origin: 2% 100%; }
+  .video-intro.is-playing .vi-clap-lines { animation-name: vi-clap-lines; }
+  .video-intro.is-playing .vi-camera { animation-name: vi-camera; }
+  .video-intro.is-playing .vi-boom { animation-name: vi-boom; }
+  .video-intro.is-playing .vi-boom-sway {
+    animation: vi-sway 2.4s ease-in-out infinite alternate;
+    transform-origin: 100% 0;
+  }
+  .video-intro.is-playing .vi-waver { animation-name: vi-waver; }
+  .video-intro.is-playing .vi-wave-arm { animation-name: vi-wave; transform-origin: 0% 100%; }
+  .video-intro.is-playing .vi-pusher { animation-name: vi-pusher; }
+  .video-intro.is-playing .vi-rec {
+    animation: vi-blink 1s steps(1, end) infinite;
+  }
+  .video-intro.is-playing .vi-caption { animation-name: vi-caption; }
+  .video-intro.is-playing .video-intro-fade { animation-name: vi-fade; }
+
+  @keyframes vi-scene {
+    0% { opacity: 0; }
+    5%, 100% { opacity: 1; }
+  }
+
+  /* Slate pops in, claps at 1.0s, shakes, then lifts out of shot. */
+  @keyframes vi-clapper {
+    0% { opacity: 0; transform: translateY(24px) scale(0.92); animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+    9% { opacity: 1; transform: translateY(0) scale(1); }
+    20% { transform: translate(0, 0) rotate(0deg); }
+    21% { transform: translate(0, 4px) rotate(-1.2deg); }
+    22.5% { transform: translate(0, -2px) rotate(0.8deg); }
+    24% { opacity: 1; transform: translate(0, 0) rotate(0deg); animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); }
+    31% { opacity: 0; transform: translateY(-120px) scale(0.9); }
+    100% { opacity: 0; transform: translateY(-120px) scale(0.9); }
+  }
+
+  @keyframes vi-clap {
+    0%, 11% { transform: rotate(-30deg); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+    20% { transform: rotate(0deg); }
+    21.5% { transform: rotate(-4deg); }
+    23%, 100% { transform: rotate(0deg); }
+  }
+
+  @keyframes vi-clap-lines {
+    0%, 19.5% { opacity: 0; transform: scale(0.6); }
+    21% { opacity: 1; transform: scale(1); }
+    27%, 100% { opacity: 0; transform: scale(1.25); }
+  }
+
+  /* Camera waits small in the middle, then is pushed smoothly toward the
+     viewer once the cat is behind it. */
+  @keyframes vi-camera {
+    0%, 28% { opacity: 0; transform: scale(0.58); animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+    34% { opacity: 1; transform: scale(0.62); }
+    68% { opacity: 1; transform: scale(0.62); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    96%, 100% { opacity: 1; transform: scale(1.75); }
+  }
+
+  @keyframes vi-boom {
+    0%, 28% { opacity: 0; transform: translate(80px, -40px); animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+    38%, 100% { opacity: 0.9; transform: translate(0, 0); }
+  }
+
+  @keyframes vi-sway {
+    from { transform: rotate(-0.6deg); }
+    to { transform: rotate(0.6deg); }
+  }
+
+  /* Pops up from the bottom left, waves, then ducks down toward the camera. */
+  @keyframes vi-waver {
+    0%, 32.9% { opacity: 0; transform: translate(0, 380px); }
+    33% { opacity: 1; transform: translate(0, 380px); animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
+    41% { transform: translate(0, 0); }
+    56% { transform: translate(0, 0); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+    62.9% { opacity: 1; transform: translate(150px, 380px); }
+    63%, 100% { opacity: 0; transform: translate(150px, 380px); }
+  }
+
+  @keyframes vi-wave {
+    0%, 41% { transform: rotate(0deg); }
+    44% { transform: rotate(-22deg); }
+    47% { transform: rotate(10deg); }
+    50% { transform: rotate(-22deg); }
+    53% { transform: rotate(10deg); }
+    56%, 100% { transform: rotate(0deg); }
+  }
+
+  /* Head and paws appear from behind the camera, ready to push. */
+  @keyframes vi-pusher {
+    0%, 62% { opacity: 0; transform: translateY(36px); animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+    67%, 100% { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes vi-blink {
+    0% { opacity: 1; }
+    50% { opacity: 0.15; }
+  }
+
+  @keyframes vi-caption {
+    0%, 68% { opacity: 0; transform: translateY(10px); animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+    74%, 100% { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes vi-fade {
+    0%, 93% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+</style>

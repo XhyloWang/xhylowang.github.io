@@ -108,7 +108,7 @@ const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&r
   .event-film-meta {
     display: block;
     margin-bottom: 17px;
-    color: rgba(255, 250, 241, 0.62);
+    color: rgba(255, 255, 255, 0.62);
     font-size: 0.76rem;
     font-weight: 800;
     letter-spacing: 0.18em;
@@ -132,7 +132,7 @@ const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&r
   .event-film-description {
     max-width: 680px;
     margin: 0 auto clamp(24px, 3vw, 34px);
-    color: rgba(255, 250, 241, 0.72);
+    color: rgba(255, 255, 255, 0.72);
     font-size: 18px;
     line-height: 1.5;
     letter-spacing: -0.01em;
@@ -172,7 +172,7 @@ const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&r
     margin: 0 auto;
     aspect-ratio: 16 / 9;
     overflow: hidden;
-    border: 1px solid rgba(255, 250, 241, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: clamp(16px, 2vw, 24px);
     background: #151716;
   }
@@ -204,8 +204,10 @@ const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&r
     transition: transform 500ms ease;
   }
 
-  .event-film-feature:hover .event-film-media img {
-    transform: scale(1.025);
+  @media (hover: hover) and (pointer: fine) {
+    .event-film-feature:hover .event-film-media img {
+      transform: scale(1.025);
+    }
   }
 
   .event-film-media iframe:not([data-loaded]) {
@@ -248,7 +250,7 @@ const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&r
     height: clamp(58px, 7vw, 76px);
     place-items: center;
     border-radius: 50%;
-    background: rgba(255, 250, 241, 0.93);
+    background: rgba(255, 255, 255, 0.93);
     color: var(--charcoal);
     transform: translate(-50%, -50%);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);

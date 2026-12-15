@@ -1,0 +1,206 @@
+---
+// Plays when a visitor clicks Photography in the top menu: the Xhylo cat
+// raises its camera toward the viewer and takes a photo (with a flash),
+// then the aperture iris closes over the screen and opens on the
+// Photography page. About 1.5 seconds. Click, tap or Escape skips to the
+// iris straight away. Visitors who prefer reduced motion skip it.
+import XhyloCat from "./cats/XhyloCat.astro";
+---
+
+<div class="photo-intro" role="dialog" aria-modal="true" aria-label="Opening photography" hidden>
+  <svg class="photo-intro-scene cat-art" viewBox="0 0 800 450" aria-hidden="true">
+    <ellipse class="pi-shadow" cx="400" cy="394" rx="116" ry="14" />
+    <g class="pi-cat">
+      <g class="pi-place" transform="translate(400 220) scale(1.25) translate(-230 -252)">
+        <XhyloCat />
+        <!-- camera seen from the front, held up to the right eye -->
+        <g class="pi-camera">
+          <rect class="pi-cam-top" x="236" y="160" width="30" height="14" rx="4" />
+          <rect class="pi-cam-body" x="212" y="170" width="104" height="66" rx="12" />
+          <rect class="pi-cam-flash" x="290" y="177" width="16" height="10" rx="2" />
+          <circle class="pi-lens-ring" cx="262" cy="205" r="25" />
+          <circle class="pi-lens" cx="262" cy="205" r="16" />
+          <circle class="pi-lens-glint" cx="256" cy="199" r="4.5" />
+          <circle class="cat-paw" cx="214" cy="226" r="13" />
+          <circle class="cat-paw" cx="314" cy="226" r="13" />
+          <g class="pi-burst">
+            <path d="M298 160 L304 140 M314 168 L330 154 M282 158 L276 140" />
+          </g>
+        </g>
+      </g>
+    </g>
+    <text class="pi-caption" x="400" y="438" text-anchor="middle">Every moment, perfectly framed.</text>
+  </svg>
+  <div class="photo-intro-flash"></div>
+</div>
+
+<script is:inline>
+  (() => {
+    const HANDOFF_MS = 1000; // when the iris starts closing
+    const overlay = document.currentScript.previousElementSibling;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const canAnimate = typeof Element.prototype.animate === "function";
+    const isPhotoUrl = (url) => /\/photography\/(index\.html)?$/.test(url.pathname);
+    let target = null;
+    let timer = 0;
+
+    const handOff = () => {
+      if (!target) return;
+      const href = target;
+      target = null;
+      window.clearTimeout(timer);
+      document.dispatchEvent(new CustomEvent("aperture:navigate", { detail: { href } }));
+    };
+
+    window.addEventListener("pageshow", (event) => {
+      if (!event.persisted) return;
+      overlay.hidden = true;
+      overlay.classList.remove("is-playing");
+      document.documentElement.classList.remove("photo-intro-open");
+    });
+
+    // Only the Photography link in the top menu. Capture phase, so this runs
+    // before the aperture transition's own click handler.
+    document.addEventListener(
+      "click",
+      (event) => {
+        const link = event.target instanceof Element ? event.target.closest("#primary-navigation a[href]") : null;
+        if (!link || reduceMotion.matches || !canAnimate) return;
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const url = new URL(link.href, window.location.href);
+        if (url.origin !== window.location.origin || !isPhotoUrl(url)) return;
+        if (isPhotoUrl(new URL(window.location.href))) return;
+
+        event.preventDefault();
+        target = url.href;
+        overlay.hidden = false;
+        document.documentElement.classList.add("photo-intro-open");
+        overlay.classList.remove("is-playing");
+        void overlay.offsetWidth;
+        overlay.classList.add("is-playing");
+        timer = window.setTimeout(handOff, HANDOFF_MS);
+      },
+      true
+    );
+
+    overlay.addEventListener("click", handOff);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && target) handOff();
+    });
+  })();
+</script>
+
+<style is:global>
+  html.photo-intro-open {
+    overflow: hidden;
+  }
+
+  /* Sits just under the aperture iris (z-index 200) so the iris closes over it. */
+  .photo-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 190;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: linear-gradient(180deg, #bfe0ff 0%, #dff0ff 55%, #ffffff 100%);
+    cursor: pointer;
+  }
+
+  .photo-intro[hidden] {
+    display: none;
+  }
+
+  .photo-intro-scene {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(96vw, 1100px, calc(96vh * 16 / 9));
+    height: auto;
+    overflow: visible;
+  }
+
+  @media (orientation: portrait) {
+    .photo-intro-scene {
+      width: 150vw;
+    }
+  }
+
+  .photo-intro-flash {
+    position: absolute;
+    inset: 0;
+    background: #ffffff;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .photo-intro .pi-shadow { fill: rgba(10, 36, 112, 0.12); }
+  .photo-intro .pi-cam-top { fill: #2c3a6b; }
+  .photo-intro .pi-cam-body { fill: #1b2547; }
+  .photo-intro .pi-cam-flash { fill: #dfe8ff; }
+  .photo-intro .pi-lens-ring { fill: #2c3a6b; stroke: #8fb4ff; stroke-width: 3; }
+  .photo-intro .pi-lens { fill: #4d8bff; }
+  .photo-intro .pi-lens-glint { fill: #ffffff; opacity: 0.8; }
+  .photo-intro .pi-caption { fill: #0a2470; font: 800 26px/1 system-ui, sans-serif; letter-spacing: -0.01em; opacity: 0; }
+  .photo-intro .pi-burst path { fill: none; stroke: #ffc93c; stroke-width: 5; stroke-linecap: round; }
+
+  .photo-intro svg g {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* The placement transform must use the plain SVG origin. */
+  .photo-intro svg .pi-place {
+    transform-box: view-box;
+    transform-origin: 0 0;
+  }
+
+  .photo-intro .pi-burst {
+    opacity: 0;
+  }
+
+  /* 1.2s timeline (1% = 12ms); the iris takes over at 1.0s. */
+  .photo-intro.is-playing * {
+    animation-duration: 1.2s;
+    animation-fill-mode: both;
+    animation-timing-function: linear;
+  }
+
+  .photo-intro.is-playing .pi-cat { animation-name: pi-cat-in; }
+  .photo-intro.is-playing .pi-camera { animation-name: pi-raise; }
+  .photo-intro.is-playing .pi-burst { animation-name: pi-burst; }
+  .photo-intro.is-playing .photo-intro-flash { animation-name: pi-flash; }
+  .photo-intro.is-playing .pi-caption { animation-name: pi-caption; }
+
+  @keyframes pi-cat-in {
+    0% { opacity: 0; transform: translateY(16px) scale(0.96); animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+    18%, 100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Camera comes up from chest height to the eye, then the shutter kicks. */
+  @keyframes pi-raise {
+    0%, 12% { transform: translateY(90px) rotate(-10deg); animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+    42% { transform: translateY(0) rotate(0deg); }
+    58% { transform: translateY(0) scale(1); animation-timing-function: ease-out; }
+    62% { transform: translateY(2px) scale(0.96); animation-timing-function: ease-out; }
+    70%, 100% { transform: translateY(0) scale(1); }
+  }
+
+  @keyframes pi-burst {
+    0%, 58% { opacity: 0; transform: scale(0.5); }
+    62% { opacity: 1; transform: scale(1.1); }
+    76%, 100% { opacity: 0; transform: scale(1.3); }
+  }
+
+  @keyframes pi-caption {
+    0%, 14% { opacity: 0; transform: translateY(8px); animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+    32%, 100% { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pi-flash {
+    0%, 58% { opacity: 0; }
+    61% { opacity: 0.9; }
+    80%, 100% { opacity: 0; }
+  }
+</style>

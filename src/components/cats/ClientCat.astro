@@ -1,0 +1,38 @@
+---
+// The client cat (orange tabby in a formal jacket, shirt and tie), drawn
+// facing left and centred on x = 570 in an 800 x 450 SVG scene. Always
+// smiling. Shares its colours with XhyloCat.astro.
+---
+
+<path class="cat-tail cat-tail-right" d="M632 360 C680 350 690 290 660 262" />
+<ellipse class="cat-client-fur" cx="570" cy="322" rx="72" ry="66" />
+<ellipse class="cat-belly" cx="562" cy="334" rx="40" ry="42" />
+<!-- formal top: jacket, white shirt, tie -->
+<path class="cat-jacket" d="M540 262 A72 66 0 0 0 512.7 362 H627.3 A72 66 0 0 0 600 262 Q570 282 540 262 Z" />
+<path class="cat-shirt-v" d="M546 264 Q570 276 594 264 L570 318 Z" />
+<path class="cat-tie" d="M565 270 H575 L573 278 L578 304 L570 314 L562 304 L567 278 Z" />
+<path class="cat-lapel" d="M546 266 L568 318 M594 266 L572 318" />
+<circle class="cat-button" cx="570" cy="332" r="3.5" />
+<circle class="cat-button" cx="570" cy="348" r="3.5" />
+<path class="cat-client-fur" d="M514 178 L508 116 L556 156 Z" />
+<path class="cat-client-fur" d="M582 156 L630 116 L624 178 Z" />
+<path class="cat-ear-in" d="M520 168 L518 134 L544 156 Z" />
+<path class="cat-ear-in" d="M594 156 L620 134 L618 168 Z" />
+<circle class="cat-client-fur" cx="569" cy="214" r="62" />
+<path class="cat-stripe" d="M560 154 L562 172 M572 152 L572 172 M584 154 L582 172" />
+<g class="cat-eyes-open">
+  <circle class="cat-eye" cx="544" cy="210" r="7.5" />
+  <circle class="cat-eye" cx="586" cy="210" r="7.5" />
+  <circle class="cat-glint" cx="541.5" cy="207.5" r="2.4" />
+  <circle class="cat-glint" cx="583.5" cy="207.5" r="2.4" />
+</g>
+<g class="cat-eyes-happy">
+  <path class="cat-line" d="M535 212 Q544 200 553 212" />
+  <path class="cat-line" d="M577 212 Q586 200 595 212" />
+</g>
+<ellipse class="cat-blush" cx="530" cy="230" rx="9" ry="5" />
+<ellipse class="cat-blush" cx="600" cy="230" rx="9" ry="5" />
+<path class="cat-nose" d="M561 224 L571 224 L566 230 Z" />
+<path class="cat-line" d="M553 234 Q566 250 579 234" />
+<path class="cat-whisker" d="M526 228 L498 222 M526 234 L498 236 M606 228 L634 222 M606 234 L634 236" />
+<slot />
